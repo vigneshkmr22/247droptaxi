@@ -84,7 +84,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           ],
         },
       ]} />
-      <h1>{r.from} to {r.to} One Way Drop Taxi</h1>
+      <h1>{r.from} to {r.to} One Way Drop Taxi & Fare</h1>
       {r.summary && !/^placeholder/i.test(r.summary) && <p>{r.summary}</p>}
       <ul className="facts">
         <li><strong>Distance</strong>{r.distanceKm} km</li>
