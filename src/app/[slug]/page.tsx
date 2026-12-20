@@ -6,10 +6,10 @@ import { RouteDetails } from '@/components/RouteDetails';
 import { buildRouteText } from '@/lib/route-content';
 import { JsonLd, pageMeta } from '@/lib/seo';
 import { routePage } from '@/lib/trips';
-import { tariff, citiesOfRouteSlug } from '@/lib/catalog';
+import { tariff, citiesOfRouteSlug, cityDetail } from '@/lib/catalog';
 import { ApiError } from '@/lib/http';
 import { siteUrl } from '@/lib/config';
-import { formatDuration, inr } from '@/lib/format';
+import { formatDuration, inr, num } from '@/lib/format';
 import type { RouteResponse } from '@/lib/types';
 
 // Matches clean URLs such as /chennai-to-coimbatore-taxi; anything else is a 404
@@ -43,6 +43,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const [r, t, pair] = await Promise.all([load(slug), tariff(), citiesOfRouteSlug(slug)]);
   if (!r) notFound();
+  // Sibling routes from the same origin, for internal linking (only when both cities are real, active cities)
+  const fromCity = pair ? await cityDetail(pair[0].slug) : null;
+  const siblings = fromCity
+    ? fromCity.routes.filter((x) => !x.estimated && x.slug !== r.slug).slice(0, 8)
+    : [];
   const text = pair ? buildRouteText({
     from: r.from, to: r.to, fromSlug: pair[0].slug, toSlug: pair[1].slug, distanceKm: r.distanceKm, durationMinutes: r.durationMinutes,
     highway: r.highway, tollPlazas: r.tollPlazas, quotes: r.quotes, gst: t.gstEnabled,
@@ -93,6 +98,27 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       )}
       <p className="note">Total includes driver batta{t.gstEnabled ? ' and GST' : ''}. Toll and permit charges are extra, paid as per actuals.</p>
       {text && pair && <RouteDetails text={text} from={r.from} to={r.to} fromSlug={pair[0].slug} toSlug={pair[1].slug} />}
+      {pair && (
+        <div className="related-routes">
+          <h2>One way drop taxis from {r.from}</h2>
+          {siblings.length > 0 && (
+            <ul className="route-links">
+              {siblings.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/${s.slug}`}>
+                    <span className="rl-name">{s.from} to {s.to} Drop Taxi</span>
+                    <span className="rl-meta">{num(s.distanceKm, 0)} km{s.fromFare !== null && <> · from {inr(s.fromFare, 0)}</>}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p>
+            <Link href={`/city/${pair[0].slug}`}>{r.from} drop taxi & outstation cabs</Link> ·{' '}
+            <Link href={`/city/${pair[1].slug}`}>{r.to} drop taxi & outstation cabs</Link>
+          </p>
+        </div>
+      )}
       <p><Link href="/">Check another route</Link></p>
     </div>
     </>
