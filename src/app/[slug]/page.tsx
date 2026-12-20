@@ -15,6 +15,8 @@ import type { RouteResponse } from '@/lib/types';
 // Matches clean URLs such as /chennai-to-coimbatore-taxi; anything else is a 404
 const ROUTE_SLUG = /^[a-z0-9-]+-to-[a-z0-9-]+-taxi$/;
 
+export const revalidate = 21600; // Cache for 6 hours
+
 async function load(slug: string): Promise<RouteResponse | null> {
   if (!ROUTE_SLUG.test(slug)) notFound();
   try {
