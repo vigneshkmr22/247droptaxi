@@ -4,6 +4,7 @@ import { activeCities, indexableRoutes, tariff } from '@/lib/catalog';
 import { FOUNDED_YEAR, OPERATOR_NAME, SITE_NAME, businessMapUrl, businessPostal, fareConfig, siteUrl, supportEmail } from '@/lib/config';
 import { googleEnabled } from '@/lib/google';
 import { getSettings } from '@/lib/settings';
+import { GOOGLE_REVIEWS } from '@/lib/reviews';
 
 export const metadata = pageMeta({
   title: 'Drop Taxi & Outstation Cabs - One Way Taxi in Tamil Nadu, Bangalore & Pondicherry | 247 Drop Taxi',
@@ -13,6 +14,13 @@ export const metadata = pageMeta({
 
 export default async function HomePage() {
   const [cities, routes, t, settings] = await Promise.all([activeCities(), indexableRoutes(), tariff(), getSettings()]);
+  const rating = {
+    '@type': 'AggregateRating',
+    ratingValue: (GOOGLE_REVIEWS.reduce((a, r) => a + r.rating, 0) / GOOGLE_REVIEWS.length).toFixed(1),
+    reviewCount: GOOGLE_REVIEWS.length,
+    bestRating: '5',
+    worstRating: '1',
+  };
   return (
     <>
       <JsonLd data={[{
@@ -44,6 +52,13 @@ export default async function HomePage() {
           closes: '23:59',
         },
         areaServed: ['Tamil Nadu', 'Bangalore', 'Puducherry'],
+        aggregateRating: rating,
+        review: GOOGLE_REVIEWS.map((r) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.name },
+          reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+          text: r.text,
+        })),
       }]} />
       <HomeClient cities={cities} routes={routes} tariff={t} packages={fareConfig.packages} placesConfigured={googleEnabled() && settings.placesEnabled} />
     </>
