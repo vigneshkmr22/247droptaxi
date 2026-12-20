@@ -106,32 +106,18 @@ export async function createBooking(req: BookingRequest, ip?: string): Promise<B
     packageKm = resolved.quote.packageKm;
   }
 
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const ref = newReference();
-    const rows = await query<{ reference: string; status: string }>(
-      `INSERT INTO bookings (reference, trip_type, route_id, from_label, to_label, from_place_id, to_place_id, distance_km, vehicle_type_id,
-         customer_name, mobile, email, pickup_date, pickup_time, return_date, package_hours, package_km, passengers, luggage, pickup_address, notes, total_amount)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)
-       ON CONFLICT (reference) DO NOTHING RETURNING reference, status`,
-      [ref, type, trip.routeId, trip.fromLabel, trip.toLabel, trip.fromPlaceId, trip.toPlaceId, trip.distanceKm, vehicle!.id,
-        common.customerName, common.mobile, common.email, common.pickupDate, common.pickupTime,
-        type === 'ROUND_TRIP' ? req.returnDate : null, type === 'PACKAGE' ? req.packageHours : null, type === 'PACKAGE' ? packageKm : null,
-        common.passengers, common.luggage, common.pickupAddress, common.notes, total],
-    );
-    if (rows[0]) {
-      // email and WhatsApp the office and the customer after the response has gone out, so the customer never waits for it
-      after(() => sendBookingNotifications({
-        reference: rows[0].reference, tripType: type, from: trip.fromLabel, to: trip.toLabel, vehicle: vehicle!.name, total,
-        customerName: common.customerName, mobile: common.mobile, email: common.email, pickupDate: common.pickupDate, pickupTime: common.pickupTime,
-        returnDate: type === 'ROUND_TRIP' ? (req.returnDate ?? null) : null, packageHours: type === 'PACKAGE' ? (req.packageHours ?? null) : null,
-        passengers: common.passengers, luggage: common.luggage, pickupAddress: common.pickupAddress, notes: common.notes,
-        distanceKm: trip.distanceKm, durationMinutes: trip.durationMinutes ?? null, ip: ip ?? null,
-        ratePerKm: type === 'ROUND_TRIP' ? vehicle!.roundTripRatePerKm : vehicle!.ratePerKm,
-      }));
-      return { reference: rows[0].reference, status: rows[0].status, from: trip.fromLabel, to: trip.toLabel, vehicle: vehicle!.name, total };
-    }
-  }
-  throw new ApiError(500, 'Could not create the booking. Please try again.');
+  const ref = newReference();
+  // email and WhatsApp the office and the customer after the response has gone out, so the customer never waits for it
+  after(() => sendBookingNotifications({
+    reference: ref, tripType: type, from: trip.fromLabel, to: trip.toLabel, vehicle: vehicle!.name, total,
+    customerName: common.customerName, mobile: common.mobile, email: common.email, pickupDate: common.pickupDate, pickupTime: common.pickupTime,
+    returnDate: type === 'ROUND_TRIP' ? (req.returnDate ?? null) : null, packageHours: type === 'PACKAGE' ? (req.packageHours ?? null) : null,
+    passengers: common.passengers, luggage: common.luggage, pickupAddress: common.pickupAddress, notes: common.notes,
+    distanceKm: trip.distanceKm, durationMinutes: trip.durationMinutes ?? null, ip: ip ?? null,
+    ratePerKm: type === 'ROUND_TRIP' ? vehicle!.roundTripRatePerKm : vehicle!.ratePerKm,
+  }));
+
+  return { reference: ref, status: 'PENDING', from: trip.fromLabel, to: trip.toLabel, vehicle: vehicle!.name, total };
 }
 
 // ---------------------------------------------------------------- admin
