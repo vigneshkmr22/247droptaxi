@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CityCard } from './CityCard';
 import { PlaceInput } from './PlaceInput';
+import { Testimonials } from './Testimonials';
 import { cityQuote, tripQuote, sendEnquiry, ApiFailure } from '@/lib/api-client';
 import { cityGradient, cityIcon } from '@/lib/city-theme';
 import { inr, localDate, localTime, num } from '@/lib/format';
@@ -223,9 +224,9 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
         </div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <span className="hero-badge"><b>★</b> Top ranked droptaxi service in south India</span>
-            <h1>Services Across <span className="hl">South India</span></h1>
-            <p className="hero-lead">Reliable one way and round trip taxis across Tamil Nadu, Pondicherry and Bangalore. Professional drivers, transparent pricing and a comfortable ride.</p>
+            <span className="hero-badge"><b>★</b> Top ranked drop taxi in South India since 2020</span>
+            <h1>Drop Taxi &amp; Outstation Cabs Across <span className="hl">South India</span></h1>
+            <p className="hero-lead">Reliable one way drop taxis, outstation cabs and round trips across Tamil Nadu, Pondicherry and Bangalore. Professional drivers, transparent pricing and a comfortable ride.</p>
           </div>
 
           <div className="widget card">
@@ -379,6 +380,8 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
           </div>
         </div>
       </section>
+
+      <Testimonials />
 
       {rowCities.length > 0 && (
         <section className="section alt">

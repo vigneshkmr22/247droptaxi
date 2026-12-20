@@ -7,6 +7,7 @@ import { quote, type Vehicle } from './fare';
 import { ApiError } from './http';
 import type { City, CityDetail, CityImageInfo, Faq, RouteItem, RouteResponse, Tariff } from './types';
 import { roughDistance } from './geo';
+import { addedPhotosReady } from './added-photos';
 
 interface VehicleRow {
   id: number; name: string; seats: number; rate_per_km: number; driver_allowance: number;
@@ -78,6 +79,7 @@ const spots = (c: CityRow): string[] => (Array.isArray(c.popular_spots) ? c.popu
 
 /** Active cities for the dropdowns, city cards and sitemap. `hasRoutes` is true when the city is on any stored route. */
 export async function activeCities(): Promise<City[]> {
+  await addedPhotosReady();
   const [cities, images, withRoutes] = await Promise.all([
     activeCityRows(),
     imagesByCity(),
@@ -95,7 +97,10 @@ export async function cheapestVehicleAndGst() {
   return { cheapest: vehicles[0] ?? null, gstRate: settings.gstEnabled ? fareConfig.gstRate : 0 };
 }
 
-/** Indexable routes only, each with the lowest total fare; feeds the home page and the sitemap. */
+/** Every stored route (both directions) is open to search engines; these slugs feed the sitemap. */
+export const storedRouteSlugs = () => query<{ slug: string }>('SELECT slug FROM routes ORDER BY slug');
+
+/** The featured routes (is_indexable, one direction per pair), each with the lowest total fare; feeds the home page list. */
 export async function indexableRoutes(): Promise<RouteItem[]> {
   const { cheapest, gstRate } = await cheapestVehicleAndGst();
   const rows = await query<RouteRow>(`${ROUTE_SELECT} WHERE r.is_indexable ORDER BY r.slug`);
@@ -107,6 +112,7 @@ export async function indexableRoutes(): Promise<RouteItem[]> {
 
 /** One city with its overview and a fare entry for every other active city (stored route, or a rough estimate). */
 export async function cityDetail(slug: string): Promise<CityDetail> {
+  await addedPhotosReady();
   const city = await cityRowBySlug(slug);
   if (!city || !city.is_active) throw new ApiError(404, 'City not found');
   const [{ cheapest, gstRate }, all, stored, images] = await Promise.all([
@@ -142,7 +148,7 @@ export async function routeResponse(r: RouteRow): Promise<RouteResponse> {
   const vehicles = await activeVehicles();
   return {
     slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km), durationMinutes: Number(r.duration_minutes),
-    highway: r.highway, tollPlazas: Number(r.toll_plazas), summary: r.summary_text, indexable: r.is_indexable,
+    highway: r.highway, tollPlazas: Number(r.toll_plazas), summary: r.summary_text, indexable: true,
     quotes: vehicles.map((v) => quote(Number(r.distance_km), v, gstRate)), estimated: false,
   };
 }

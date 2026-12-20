@@ -1,6 +1,7 @@
 import 'server-only';
 import { query } from './db';
 import { SCHEMA_SQL } from './schema-sql';
+import { addBundledPhotos } from './added-photos';
 import cities from '../../data/cities.json';
 import vehicles from '../../data/vehicles.json';
 import routes from '../../data/routes.json';
@@ -52,6 +53,8 @@ const LOADS: { table: string; rows: unknown[]; sql: string }[] = [
 /**
  * Creates any missing tables and fills the EMPTY ones with the starting data (cities, routes, vehicles, photos,
  * FAQs and settings). A table that already has rows is never touched, so running it again is harmless.
+ * The one exception is data/city_images_added.json: bundled photos added after launch, inserted when their file
+ * is not in city_images yet and the city has fewer than 3 photos. Existing rows are still never changed.
  */
 export async function seedDatabase(): Promise<Record<string, string>> {
   const statements = SCHEMA_SQL.replace(/--.*$/gm, '').split(';').map((s) => s.trim()).filter(Boolean);
@@ -71,5 +74,7 @@ export async function seedDatabase(): Promise<Record<string, string>> {
   for (const table of ['cities', 'vehicle_types', 'routes', 'city_images', 'route_faqs']) {
     await query(`SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE((SELECT max(id) FROM ${table}), 1))`);
   }
+  const added = await addBundledPhotos();
+  report.city_images_added = `added ${added} new photos`;
   return report;
 }
