@@ -71,6 +71,10 @@ export function buildRouteText(i: RouteTextInput): RouteText {
       answer: `The fare is ${range} depending on the car. It includes driver batta${i.gst ? ' and GST' : ''}. Toll and permit charges are extra and paid as per actuals.`,
     });
   }
+  faqs.push({
+    question: `Do I have to pay for the return trip from ${to}?`,
+    answer: `No. 247 Drop Taxi is a one way drop taxi - you pay only for ${from} to ${to}. The car does not come back with you, so you do not pay for the ${to} to ${from} leg the way a round trip service would charge.`,
+  });
   if (extra) faqs.push(extra.faq);
   faqs.push(
     { question: `Are toll and permit charges included in the ${from} to ${to} fare?`, answer: `No. Toll gates, state permits and hill station charges are extra and paid as per actuals during the trip.` },

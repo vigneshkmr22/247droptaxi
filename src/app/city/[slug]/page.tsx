@@ -22,9 +22,16 @@ async function load(slug: string): Promise<CityDetail | null> {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = await load((await params).slug);
   if (!c) return pageMeta({ title: 'City not found | 247 Drop Taxi', description: 'City not found.', path: '/major-cities', indexable: false });
-  const description = `${c.description ?? `${c.name} in ${c.state}.`} One way drop taxi and outstation cab routes, fares and popular places in ${c.name}.`;
+  const fares = c.routes.map((r) => r.fromFare).filter((f): f is number => f !== null);
+  const minFare = fares.length ? Math.min(...fares) : null;
+  const top = c.routes.slice(0, 2).map((r) => r.to);
+  const fareNote = minFare !== null ? ` fares from ${inr(minFare, 0)}` : "";
+  const title = top.length
+    ? `${c.name} Drop Taxi - One Way Cabs to ${top.join(' & ')}${fareNote} | 247 Drop Taxi`
+    : `${c.name} Drop Taxi & Outstation Cabs - One Way Fares & Routes${fareNote} | 247 Drop Taxi`;
+  const description = `One way drop taxi and outstation cabs in ${c.name}, ${c.state}.${minFare !== null ? ` Fare${fareNote.replace(/^ fares/, '')} one way only.` : ""} ${c.routes.length ? `${c.routes.length} routes, fares shown before you book.` : ""} No return trip - you pay one way only. Book 247 Drop Taxi.`;
   return pageMeta({
-    title: `${c.name} Drop Taxi & Outstation Cabs - One Way Fares & Routes | 247 Drop Taxi`,
+    title,
     description: description.length > 300 ? description.slice(0, 297) + '...' : description,
     path: `/city/${c.slug}`,
   });

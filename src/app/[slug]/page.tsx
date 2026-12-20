@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!r) return pageMeta({ title: 'Route not found | 247 Drop Taxi', description: 'Route not found.', path: '/', indexable: false });
   return pageMeta({
     title: `${r.from} to ${r.to} Drop Taxi - One Way Cab Fare${r.quotes.length ? ` from ${inr(Math.min(...r.quotes.map((q) => q.total)))}` : ""} & Booking | 247 Drop Taxi`,
-    description: `Book a ${r.from} to ${r.to} drop taxi or one way outstation cab. Distance ${r.distanceKm} km, about ${formatDuration(r.durationMinutes)}. See fares for every car type.`,
+    description: `Book a ${r.from} to ${r.to} one way drop taxi. No return trip - you pay one way only. ${r.distanceKm} km, about ${formatDuration(r.durationMinutes)}${r.quotes.length ? `, fare from ${inr(Math.min(...r.quotes.map((q) => q.total)))}` : ""}. Tolls and permits extra.`,
     path: `/${r.slug}`,
     indexable: r.indexable,
   });
