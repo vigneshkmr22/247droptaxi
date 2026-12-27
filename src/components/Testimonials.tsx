@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { OPERATOR_NAME, businessMapUrl } from '@/lib/config';
-import { GOOGLE_REVIEWS } from '@/lib/reviews';
+import { OPERATOR_NAME } from '@/lib/config';
+import { GOOGLE_RATING, GOOGLE_REVIEWS } from '@/lib/reviews';
 
 const AUTO_MS = 5000;
 
@@ -35,7 +35,21 @@ export function Testimonials() {
     <section className="section reviews">
       <div className="wrap">
         <h2 className="section-title">What our customers say</h2>
-        <p className="reviews-lead">Google reviews of {OPERATOR_NAME}, the company behind 247 Drop Taxi.</p>
+        <p className="reviews-lead">
+          247 Drop Taxi by {OPERATOR_NAME}, rated {GOOGLE_RATING.rating.toFixed(1)} on Google from {GOOGLE_RATING.reviewCount} reviews.
+        </p>
+        <p className="reviews-badge">
+          <a
+            href={GOOGLE_RATING.profileUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label={`247 Drop Taxi rated ${GOOGLE_RATING.rating.toFixed(1)} out of 5 on Google from ${GOOGLE_RATING.reviewCount} reviews — read them on Google`}
+          >
+            <span className="reviews-badge-stars" aria-hidden="true">★★★★★</span>
+            <strong>{GOOGLE_RATING.rating.toFixed(1)} on Google</strong>
+            <span>· {GOOGLE_RATING.reviewCount} reviews</span>
+          </a>
+        </p>
         <div
           className="reviews-carousel"
           onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
@@ -56,7 +70,7 @@ export function Testimonials() {
           </div>
           <button type="button" className="reviews-arrow next" aria-label="Next review" onClick={() => move(1)}>›</button>
         </div>
-        <p className="reviews-more"><a className="btn" href={businessMapUrl} target="_blank" rel="noopener">See all reviews on Google</a></p>
+        <p className="reviews-more"><a className="btn" href={GOOGLE_RATING.profileUrl} target="_blank" rel="noopener">See all {GOOGLE_RATING.reviewCount} reviews on Google</a></p>
       </div>
     </section>
   );

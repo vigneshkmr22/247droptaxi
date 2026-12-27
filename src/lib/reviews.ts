@@ -1,3 +1,12 @@
+// Google Business Profile rating for "Geodest tours and travels" (the operator behind
+// 247 Drop Taxi), checked on Google Maps on 2026-12-27: 5.0 stars from 91 reviews.
+// Update rating/count here as reviews grow (monthly SEO check) — every display reads this.
+export const GOOGLE_RATING = {
+  rating: 5.0,
+  reviewCount: 91,
+  profileUrl: 'https://share.google/yGXbVVeh25zs7s3MH',
+} as const;
+
 // Customer reviews copied word for word from the Google Business Profile of Geodest Tours and Travels (5 stars each).
 // Never edit a customer's wording; add or remove whole reviews only.
 export interface Review {

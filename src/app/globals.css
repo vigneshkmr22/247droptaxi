@@ -519,7 +519,11 @@ main { min-height: 60vh; }
 
 /* Customer reviews on the home page: a carousel that scrolls sideways, one card per step */
 .reviews { padding: 52px 0 56px; }
-.reviews-lead { text-align: center; margin: -8px auto 28px; max-width: 36em; color: var(--muted); }
+.reviews-lead { text-align: center; margin: -8px auto 14px; max-width: 36em; color: var(--muted); }
+.reviews-badge { text-align: center; margin: 0 0 28px; }
+.reviews-badge a { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.reviews-badge a:hover { border-color: var(--primary); }
+.reviews-badge-stars { color: var(--primary); letter-spacing: 2px; }
 .reviews-carousel { position: relative; }
 .reviews-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; scrollbar-width: none; }
 .reviews-track::-webkit-scrollbar { display: none; }
