@@ -10,7 +10,7 @@ export function SiteFooter({ phone }: { phone: string }) {
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <div className="footer-brand"><img className="brand-logo" src="/logo-emblem.png" alt="" width={48} height={32} />{SITE_NAME}</div>
+          <div className="footer-brand"><img className="brand-logo" src="/logo-emblem.png" alt="" width={48} height={32} decoding="async" loading="lazy" />{SITE_NAME}</div>
           <p>One way drop taxis and outstation cabs. Pay only for your one way trip, with the full fare shown before you book.</p>
           <ul>
             <li><a href={`tel:${phone}`}>{phone}</a></li>

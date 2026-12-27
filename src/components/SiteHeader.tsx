@@ -20,7 +20,7 @@ export function SiteHeader({ phone }: { phone: string }) {
     <header className="site-header">
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="247 Drop Taxi home">
-          <img className="brand-logo brand-logo-full" src="/logo-full.png" alt="247 Drop Taxi" width={86} height={50} />
+          <img className="brand-logo brand-logo-full" src="/logo-full.png" alt="247 Drop Taxi" width={86} height={50} decoding="async" />
         </Link>
         <nav className={`site-nav${open ? ' open' : ''}`} id="site-nav" aria-label="Main" onClick={onNavClick}>
           <Link href="/" className={cls('/', true)}>Home</Link>

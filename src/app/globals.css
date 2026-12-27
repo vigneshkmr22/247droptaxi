@@ -401,6 +401,7 @@ textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--prima
 .route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .route-tile { display: flex; flex-wrap: wrap; min-width: 0; gap: 14px; padding: 12px; border-radius: 16px; color: #0b2a4a; background: #fff; border: 1px solid #ece3cf; border-left: 4px solid var(--primary); box-shadow: 0 8px 22px rgba(120, 90, 20, 0.1); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
 .route-tile:hover { transform: translateY(-3px); border-color: rgba(250, 178, 23, 0.7); box-shadow: 0 16px 34px rgba(120, 90, 20, 0.2); }
+.route-photo-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
 .route-photo { flex: 0 0 80px; height: 80px; border-radius: 12px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
 .route-emoji { font-size: 2.2rem; }
 .route-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }

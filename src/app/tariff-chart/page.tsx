@@ -17,7 +17,7 @@ export default async function TariffPage() {
   const t = await tariff();
   return (
     <div className="page-narrow">
-      <h1 style={{ ...heading, marginTop: 0 }}>Drop trip tariff</h1>
+      <h1 style={{ ...heading, marginTop: 0 }}>Drop Taxi Tariff &amp; Rate per km</h1>
       <table>
         <tbody>
           <tr><th>Vehicle</th><th>Seats</th><th>Rate per km</th><th>Driver batta</th></tr>

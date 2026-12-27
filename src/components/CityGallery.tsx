@@ -8,11 +8,13 @@ import { cityImageUrl, type CityImageInfo } from '@/lib/types';
  * Cross-fading photo gallery for a city. Rotates every `interval` ms while it is on screen (not at all when the
  * visitor prefers reduced motion), and falls back to a generated banner when the city has no photos.
  */
-export function CityGallery({ images, slug, alt = '', interval = 7500, children }: {
+export function CityGallery({ images, slug, alt = '', interval = 7500, priority = false, children }: {
   images: CityImageInfo[];
   slug: string;
   alt?: string;
   interval?: number;
+  /** True only for the city-page hero: its first photo loads eagerly. Cards lazy-load every photo. */
+  priority?: boolean;
   children?: React.ReactNode;
 }) {
   const [current, setCurrent] = useState(0);
@@ -52,7 +54,8 @@ export function CityGallery({ images, slug, alt = '', interval = 7500, children 
             {images.map((f, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={f.fileName} className={`gallery-img${i === index ? ' active' : ''}`} src={cityImageUrl(f.fileName)}
-                alt={i === index ? alt : ''} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                alt={i === index ? alt : ''} width={1280} height={800}
+                loading={priority && i === 0 ? 'eager' : 'lazy'} fetchPriority={priority && i === 0 ? 'high' : 'low'} decoding="async" />
             ))}
             {count > 1 && (
               <span className="gallery-dots" aria-hidden="true">

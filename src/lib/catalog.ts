@@ -7,7 +7,6 @@ import { fareConfig } from './config';
 import { quote, type Vehicle } from './fare';
 import { ApiError } from './http';
 import type { City, CityDetail, CityImageInfo, Faq, RouteItem, RouteResponse, Tariff } from './types';
-import { roughDistance } from './geo';
 import {
   fallbackActiveCityRows, fallbackCityRowBySlug, fallbackFaqs, fallbackImageRows,
   fallbackRouteRows, fallbackVehicleRows,
@@ -173,34 +172,36 @@ export async function indexableRoutes(): Promise<RouteItem[]> {
     }));
 }
 
-/** One city with its overview and a fare entry for every other active city (stored route, or a rough estimate). */
+/** Destinations travellers ask for most, so city pages lead with them instead of alphabetical order. */
+const POPULAR_DESTINATIONS = ['bangalore', 'chennai', 'pondicherry', 'coimbatore', 'madurai', 'ooty', 'salem',
+  'trichy', 'kodaikanal', 'vellore', 'thanjavur', 'rameswaram', 'kanniyakumari', 'tiruppur', 'erode'];
+
+/**
+ * One city with its overview and its stored (indexable) routes only, popular destinations first.
+ * Estimated routes to every other city are deliberately not linked: they are noindex pages, and
+ * linking ~85 of them from every city page wasted crawl budget. Other destinations are still
+ * quotable through the booking form's city search.
+ */
 export async function cityDetail(slug: string): Promise<CityDetail> {
   await warmCatalog();
   const city = await cityRowBySlug(slug);
   if (!city || !city.is_active) throw new ApiError(404, 'City not found');
-  const [{ cheapest, gstRate }, all, stored, images] = await Promise.all([
+  const [{ cheapest, gstRate }, stored, images] = await Promise.all([
     cheapestVehicleAndGst(),
-    activeCityRows(),
     routeRows().then((rows) => rows.filter((r) => r.from_slug === slug)),
     imagesByCity().then((m) => m.get(Number(city.id)) ?? []),
   ]);
-  const byTo = new Map(stored.map((r) => [r.to_slug, r]));
-  const routes: RouteItem[] = all
-    .filter((o) => o.slug !== slug)
-    .map((o) => {
-      const r = byTo.get(o.slug);
-      if (r) {
-        return { slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km), estimated: false,
-          fromFare: cheapest ? quote(Number(r.distance_km), cheapest, gstRate).total : null };
-      }
-      const km = roughDistance(city, o).km;
-      return { slug: `${slug}-to-${o.slug}-taxi`, from: city.name, to: o.name, distanceKm: km, estimated: true,
-        fromFare: cheapest ? quote(km, cheapest, gstRate).total : null };
-    });
-  const hasRoutes = routes.length > 0;
+  const rank = (toSlug: string) => {
+    const i = POPULAR_DESTINATIONS.indexOf(toSlug);
+    return i === -1 ? POPULAR_DESTINATIONS.length : i;
+  };
+  const routes: RouteItem[] = [...stored]
+    .sort((a, b) => rank(a.to_slug) - rank(b.to_slug) || Number(b.distance_km) - Number(a.distance_km))
+    .map((r) => ({ slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km), estimated: false,
+      fromFare: cheapest ? quote(Number(r.distance_km), cheapest, gstRate).total : null }));
   return {
     name: city.name, slug: city.slug, state: city.state, description: city.description, details: city.details,
-    popularSpots: spots(city), hasRoutes, routes, images,
+    popularSpots: spots(city), hasRoutes: routes.length > 0, routes, images,
   };
 }
 

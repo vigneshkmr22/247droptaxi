@@ -4,7 +4,6 @@ import { activeCities, indexableRoutes, tariff } from '@/lib/catalog';
 import { FOUNDED_YEAR, OPERATOR_NAME, SITE_NAME, businessMapUrl, businessPostal, fareConfig, siteUrl, supportEmail } from '@/lib/config';
 import { googleEnabled } from '@/lib/google';
 import { getSettings } from '@/lib/settings';
-import { GOOGLE_REVIEWS } from '@/lib/reviews';
 
 // ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
 export const revalidate = 21600;
@@ -17,13 +16,7 @@ export const metadata = pageMeta({
 
 export default async function HomePage() {
   const [cities, routes, t, settings] = await Promise.all([activeCities(), indexableRoutes(), tariff(), getSettings()]);
-  const rating = {
-    '@type': 'AggregateRating',
-    ratingValue: (GOOGLE_REVIEWS.reduce((a, r) => a + r.rating, 0) / GOOGLE_REVIEWS.length).toFixed(1),
-    reviewCount: GOOGLE_REVIEWS.length,
-    bestRating: '5',
-    worstRating: '1',
-  };
+  // No AggregateRating/Review schema: ratings for our own business are ineligible for Google rich results.
   return (
     <>
       <JsonLd data={[{
@@ -55,13 +48,6 @@ export default async function HomePage() {
           closes: '23:59',
         },
         areaServed: ['Tamil Nadu', 'Bangalore', 'Puducherry'],
-        aggregateRating: rating,
-        review: GOOGLE_REVIEWS.map((r) => ({
-          '@type': 'Review',
-          author: { '@type': 'Person', name: r.name },
-          reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-          text: r.text,
-        })),
       }]} />
       <HomeClient cities={cities} routes={routes} tariff={t} packages={fareConfig.packages} placesConfigured={googleEnabled() && settings.placesEnabled} />
     </>

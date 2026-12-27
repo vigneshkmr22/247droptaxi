@@ -75,7 +75,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           url,
           provider: { '@type': 'TaxiService', '@id': `${siteUrl}/#business`, name: '247 Drop Taxi', url: siteUrl },
           areaServed: [r.from, r.to],
-          ...(prices.length ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length } } : {}),
+          ...(prices.length ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.round(Math.min(...prices)), highPrice: Math.round(Math.max(...prices)), offerCount: prices.length } } : {}),
         },
         ...(text ? [{
           '@context': 'https://schema.org',
@@ -101,9 +101,47 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <h2>Choose your cab: {r.from} to {r.to}</h2>
       <RouteVehicles route={r} gst={t.gstEnabled} />
       {r.estimated && (
-        <p className="note city-note">Due to a problem in Google Maps, the kms may be higher. Please contact the office for the exact price range. Thank you.</p>
+        <p className="note city-note">Fare is estimated from the approximate distance. The final fare is confirmed for your exact pickup and drop locations.</p>
       )}
       <p className="note">Total includes driver batta{t.gstEnabled ? ' and GST' : ''}. Toll and permit charges are extra, paid as per actuals.</p>
+      {r.quotes.length > 0 && (
+        <>
+          <h2>{r.from} to {r.to} taxi fare breakup</h2>
+          <p>
+            One way fare = rate per km × billed distance (minimum {num(t.minKm)} km per trip) + driver batta
+            {t.gstEnabled ? ' + GST' : ''}. Tolls and any state permit fee are extra, paid as per actuals during the trip.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Vehicle</th><th>Rate per km</th><th>Driver batta</th><th>One way fare</th></tr>
+            </thead>
+            <tbody>
+              {r.quotes.map((q) => (
+                <tr key={q.vehicleId}>
+                  <td>{q.vehicle} ({q.seats}+1 seats)</td>
+                  <td className="price">{inr(q.ratePerKm, 0, 2)}</td>
+                  <td className="price">{inr(q.driverAllowance, 0)}</td>
+                  <td className="price">{inr(q.total, 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {t.vehicles.length > 0 && (() => {
+            const car = [...t.vehicles].sort((a, b) => a.roundTripRatePerKm - b.roundTripRatePerKm)[0];
+            const billedKm = Math.max(r.distanceKm * 2, t.roundTripMinKmPerDay);
+            const base = billedKm * car.roundTripRatePerKm + car.roundTripDriverAllowance;
+            const total = base * (t.gstEnabled ? 1 + t.gstRate : 1);
+            return (
+              <p>
+                Returning the same day? A one-day round trip in a {car.name} is about {inr(total, 0)} (
+                {inr(car.roundTripRatePerKm, 0, 2)}/km, minimum {num(t.roundTripMinKmPerDay)} km per day, driver batta{' '}
+                {inr(car.roundTripDriverAllowance, 0)}; tolls and permits extra).{' '}
+                <Link href="/tariff-chart">See the full tariff</Link>.
+              </p>
+            );
+          })()}
+        </>
+      )}
       {text && pair && <RouteDetails text={text} from={r.from} to={r.to} fromSlug={pair[0].slug} toSlug={pair[1].slug} />}
       {pair && (
         <div className="related-routes">

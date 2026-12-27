@@ -8,7 +8,7 @@ import { ApiError } from '@/lib/http';
 import { siteUrl } from '@/lib/config';
 import { getSettings } from '@/lib/settings';
 import { inr, num } from '@/lib/format';
-import type { CityDetail } from '@/lib/types';
+import { cityImageUrl, type CityDetail } from '@/lib/types';
 import { fallbackActiveCityRows } from '@/lib/fallback-data';
 
 // ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: description.length > 300 ? description.slice(0, 297) + '...' : description,
     path: `/city/${c.slug}`,
+    ...(c.images.length ? { image: cityImageUrl(c.images[0].fileName) } : {}),
   });
 }
 
@@ -80,9 +81,9 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       </nav>
 
       <div className="city-hero">
-        <CityGallery images={c.images} slug={c.slug} alt={c.name}>
+        <CityGallery images={c.images} slug={c.slug} alt={c.name} priority>
           <div className="city-hero-caption">
-            <h1>{c.name}</h1>
+            <h1>Drop Taxi from {c.name}</h1>
             <span>{c.state}</span>
           </div>
         </CityGallery>
@@ -105,14 +106,14 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       <h2>One way drop taxi and outstation cabs from {c.name}</h2>
       {c.routes.length ? (
         <>
-          <p className="note">Choose a drop city to see the fare for every car.{c.routes.some((r) => r.estimated) && <span> Fares marked ~ are estimates until you open the route.</span>}</p>
+          <p className="note">Choose a drop city to see the fare for every car. Going somewhere else? <Link href="/">Search any pickup and drop city</Link> for an instant fare, or ask us on WhatsApp.</p>
           <ul className="route-links">
             {c.routes.map((r) => (
               <li key={r.slug}>
                 <Link href={`/${r.slug}`}>
                   <span className="rl-name">{r.from} to {r.to} Drop Taxi</span>
-                  <span className="rl-meta">{r.estimated ? '~' : ''}{num(r.distanceKm, 0)} km
-                    {r.fromFare !== null && <> · from {r.estimated ? '~' : ''}{inr(r.fromFare, 0)}</>}
+                  <span className="rl-meta">{num(r.distanceKm, 0)} km
+                    {r.fromFare !== null && <> · from {inr(r.fromFare, 0)}</>}
                   </span>
                 </Link>
               </li>

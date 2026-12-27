@@ -7,6 +7,7 @@ import { vehicleImageUrl, type RouteResponse } from '@/lib/types';
 
 /** One card per vehicle with photo, fare, Show details and Book now; the split-up opens below the same card. */
 export function RouteVehicles({ route: r, gst }: { route: RouteResponse; gst: boolean }) {
+  const cheapestId = r.quotes.length ? r.quotes.reduce((a, b) => (b.total < a.total ? b : a)).vehicleId : null;
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
   const toggle = (id: number) => {
     const next = new Set(open);
@@ -22,11 +23,11 @@ export function RouteVehicles({ route: r, gst }: { route: RouteResponse; gst: bo
             <div className="vehicle-row">
               {q.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img className="vehicle-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} loading="lazy" />
+                <img className="vehicle-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={220} height={128} loading="lazy" decoding="async" />
               ) : (
                 <span className="vehicle-photo vehicle-emoji" aria-hidden="true">{q.seats > 4 ? '🚐' : '🚗'}</span>
               )}
-              <div className="vehicle-name"><strong>{q.vehicle}</strong><span className="note">{q.seats}+1 seats</span><span className="best-chip">Best price</span></div>
+              <div className="vehicle-name"><strong>{q.vehicle}</strong><span className="note">{q.seats}+1 seats</span>{q.vehicleId === cheapestId && <span className="best-chip">Best price</span>}</div>
               <div className="vehicle-fare"><small>Estimated fare</small><span className="price">{inr(q.total, 0)}</span></div>
               <div className="vehicle-actions">
                 <button type="button" className="vehicle-details-btn" aria-expanded={isOpen} aria-controls={`split-${q.vehicleId}`} onClick={() => toggle(q.vehicleId)}>

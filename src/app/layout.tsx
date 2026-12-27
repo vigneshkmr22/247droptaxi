@@ -16,7 +16,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: '247 Drop Taxi',
   description: 'One way drop taxis and outstation cabs across Tamil Nadu, Bangalore and Pondicherry.',
-  openGraph: { siteName: '247 Drop Taxi', type: 'website', locale: 'en_IN' },
+  openGraph: {
+    siteName: '247 Drop Taxi', type: 'website', locale: 'en_IN',
+    images: [{ url: '/hero/hero-1.webp', alt: '247 Drop Taxi - one way drop taxi and outstation cabs' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/hero/hero-1.webp'] },
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a0b0e' };

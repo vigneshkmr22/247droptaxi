@@ -13,7 +13,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
     paragraphs: [
       '247 Drop Taxi is the one way drop taxi and outstation cab service of Geodest Tours and Travels Group, based in Vandalur, Chennai. We have been on the road since 2020.',
       'A one way drop taxi means you pay only for the direction you travel. If you go from Chennai to Coimbatore, you pay for Chennai to Coimbatore, and not for the driver coming back empty. That makes an outstation cab far cheaper than a regular round trip booking when you are not returning the same day.',
-      'We run a fleet of 50+ cars, from sedans for small families to SUVs and the Innova Crysta for larger groups and extra luggage, and we cover 200+ cities and towns across Tamil Nadu, Puducherry and Bangalore. Along with one way drops we take round trips and hourly local packages.',
+      'We run a fleet of 50+ cars, from sedans for small families to SUVs and the Innova Crysta for larger groups and extra luggage, and we cover cities and towns across Tamil Nadu, Puducherry and Bangalore. Along with one way drops we take round trips and hourly local packages.',
       'The fare for every car type is shown before you book, and it already includes the driver batta. Tolls and state permit fees are extra and paid as per actuals. There is no advance payment to check a fare.',
       'You can book online at any hour, or call or WhatsApp us and we will arrange the cab for you. Our office is at 1/501, Loganathan Nagar, Vandalur, Tamil Nadu 600048.',
     ],
@@ -49,7 +49,7 @@ export const SERVICES: Record<string, ServiceInfo> = {
   'drop-taxi': {
     name: 'One way drop taxi',
     intro: 'Book an outstation cab from one city to another and pay only for the one way trip, with no charge for the return journey.',
-    points: ['One way cabs between 200+ cities and towns in Tamil Nadu, Puducherry and Bangalore', 'Fare shown before you book', 'Choose from sedan, SUV, MUV and Innova Crysta', 'Tolls and permit fees extra, as per actuals'],
+    points: ['One way cabs between cities and towns in Tamil Nadu, Puducherry and Bangalore', 'Fare shown before you book', 'Choose from sedan, SUV, MUV and Innova Crysta', 'Tolls and permit fees extra, as per actuals'],
     online: true,
   },
   'round-trip-taxi': {

@@ -216,7 +216,7 @@ export function BookingForm({ params, gst, supportPhone = '', whatsappNumber = '
           </p>
 
           {trip.dropdown && (
-            <p className="note city-note">Due to a problem in Google Maps, the kms may be higher. Please contact the office for the exact price range. Thank you.</p>
+            <p className="note city-note">Fare is estimated from the approximate distance. The final fare is confirmed for your exact pickup and drop locations.</p>
           )}
 
           <form className="card" onSubmit={(e) => submit(e, trip)} noValidate>

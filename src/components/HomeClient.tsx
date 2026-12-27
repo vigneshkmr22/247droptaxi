@@ -38,8 +38,13 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
   const today = useMemo(() => localDate(), []);
 
   const [slide, setSlide] = useState(0);
+  const [heroLoaded, setHeroLoaded] = useState(1); // slides 2-3 download only when rotation reaches them
   useEffect(() => {
-    const t = setInterval(() => setSlide((i) => (i + 1) % HERO_IMAGES.length), HERO_SECONDS * 1000);
+    const t = setInterval(() => setSlide((i) => {
+      const next = (i + 1) % HERO_IMAGES.length;
+      setHeroLoaded((n) => Math.max(n, next + 1));
+      return next;
+    }), HERO_SECONDS * 1000);
     return () => clearInterval(t);
   }, []);
 
@@ -218,9 +223,10 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
 
   return (
     <>
+      <link rel="preload" as="image" href={HERO_IMAGES[0]} fetchPriority="high" />
       <section className="hero">
         <div className="hero-bg" aria-hidden="true">
-          {HERO_IMAGES.map((src, i) => <div key={src} className={`hero-slide${i === slide ? ' active' : ''}`} style={{ backgroundImage: `url(${src})` }} />)}
+          {HERO_IMAGES.slice(0, heroLoaded).map((src, i) => <div key={src} className={`hero-slide${i === slide ? ' active' : ''}`} style={{ backgroundImage: `url(${src})` }} />)}
         </div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
@@ -308,18 +314,19 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
             <p className="fares-sub">{result.heading}</p>
             {result.note && <p className="fares-sub fares-note">{result.note}</p>}
             {result.dropdown && (
-              <p className="fares-sub fares-note">Due to a problem in Google Maps, the kms may be higher. Please contact the office for the exact price range. Thank you.</p>
+              <p className="fares-sub fares-note">Fare is estimated from the approximate distance. The final fare is confirmed for your exact pickup and drop locations.</p>
             )}
             <div className="fare-grid">
               {result.quotes.map((q) => {
+                const isCheapest = q.total === Math.min(...result.quotes.map((x) => x.total));
                 const open = openCards.includes(q.vehicleId);
                 return (
                   <article key={q.vehicleId} className={`fare-card${open ? ' open' : ''}`}>
-                    <span className="fare-badge">Best price</span>
+                    {isCheapest && <span className="fare-badge">Best price</span>}
                     <div className="fare-top">
                       {q.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img className="fare-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} loading="lazy" />
+                        <img className="fare-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={440} height={240} loading="lazy" decoding="async" />
                       ) : (
                         <div className="fare-car" aria-hidden="true">{q.seats > 4 ? '🚐' : '🚗'}</div>
                       )}
@@ -411,8 +418,13 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
                 const toCity = cityByName.get(v.to);
                 return (
                   <div className="route-tile" key={r.slug}>
-                    <span className="route-photo" style={{ background: routeBg(v.to) }}>
-                      {!toCity?.images.length && <span className="route-emoji" aria-hidden="true">{cityIcon(toCity?.slug ?? v.to)}</span>}
+                    <span className="route-photo" style={toCity?.images.length ? undefined : { background: routeBg(v.to) }}>
+                      {toCity?.images.length ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="route-photo-img" src={cityImageUrl(toCity.images[0].fileName)} alt="" width={160} height={160} loading="lazy" decoding="async" />
+                      ) : (
+                        <span className="route-emoji" aria-hidden="true">{cityIcon(toCity?.slug ?? v.to)}</span>
+                      )}
                     </span>
                     <span className="route-info">
                       <span className="route-head">
@@ -426,7 +438,7 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
                         {r.fromFare !== null && <span className="route-price">Rs.{num(r.fromFare, 0)}</span>}
                         <span className="route-actions">
                           <button type="button" className="route-details" aria-expanded={open} onClick={() => toggleIn(openRoutes, r.slug, setOpenRoutes)}>{open ? 'Hide details' : 'Show details'}</button>
-                          <Link className="route-book" href={`/${v.slug}`}>Book Now</Link>
+                          <Link className="route-book" href={`/${v.slug}`} aria-label={`Book ${v.from} to ${v.to} drop taxi${r.fromFare !== null ? `, fare from Rs.${num(r.fromFare, 0)}` : ''}`}>Book Now</Link>
                         </span>
                       </span>
                     </span>
