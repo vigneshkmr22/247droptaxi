@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { RouteVehicles } from '@/components/RouteVehicles';
 import { RouteDetails } from '@/components/RouteDetails';
 import { buildRouteText } from '@/lib/route-content';
-import { JsonLd, pageMeta } from '@/lib/seo';
+import { JsonLd, businessProvider, pageMeta } from '@/lib/seo';
 import { routePage } from '@/lib/trips';
 import { tariff, citiesOfRouteSlug, cityDetail } from '@/lib/catalog';
 import { ApiError } from '@/lib/http';
@@ -73,9 +73,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           name: `${r.from} to ${r.to} one way drop taxi`,
           serviceType: 'One way taxi',
           url,
-          provider: { '@type': 'TaxiService', '@id': `${siteUrl}/#business`, name: '247 Drop Taxi', url: siteUrl },
+          provider: businessProvider,
           areaServed: [r.from, r.to],
-          ...(prices.length ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.round(Math.min(...prices)), highPrice: Math.round(Math.max(...prices)), offerCount: prices.length } } : {}),
+          ...(prices.length ? { offers: { '@type': 'AggregateOffer', url, priceCurrency: 'INR', lowPrice: Math.round(Math.min(...prices)), highPrice: Math.round(Math.max(...prices)), offerCount: prices.length } } : {}),
         },
         ...(text ? [{
           '@context': 'https://schema.org',

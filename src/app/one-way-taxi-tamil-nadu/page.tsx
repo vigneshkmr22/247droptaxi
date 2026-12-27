@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { JsonLd, pageMeta } from '@/lib/seo';
+import { JsonLd, businessProvider, pageMeta } from '@/lib/seo';
 import { activeCities, routesBySlugs, tariff } from '@/lib/catalog';
 import { fareConfig, siteUrl } from '@/lib/config';
 import { getSettings } from '@/lib/settings';
@@ -70,11 +70,11 @@ export default async function OneWayTaxiTamilNaduPage() {
           name: 'One way taxi in Tamil Nadu',
           serviceType: 'One way drop taxi and outstation cab',
           url,
-          provider: { '@id': `${siteUrl}/#business` },
+          provider: businessProvider,
           areaServed: { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
           ...(fares.length ? {
             offers: {
-              '@type': 'AggregateOffer', priceCurrency: 'INR',
+              '@type': 'AggregateOffer', url, priceCurrency: 'INR',
               lowPrice: Math.round(Math.min(...fares)), highPrice: Math.round(Math.max(...fares)),
             },
           } : {}),

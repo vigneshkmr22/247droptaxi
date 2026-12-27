@@ -4,6 +4,7 @@ import { activeCities, indexableRoutes, tariff } from '@/lib/catalog';
 import { FOUNDED_YEAR, OPERATOR_NAME, SITE_NAME, businessMapUrl, businessPostal, fareConfig, siteUrl, supportEmail } from '@/lib/config';
 import { googleEnabled } from '@/lib/google';
 import { getSettings } from '@/lib/settings';
+import { GOOGLE_RATING } from '@/lib/reviews';
 
 // ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
 export const revalidate = 21600;
@@ -41,6 +42,7 @@ export default async function HomePage() {
           addressCountry: 'IN',
         },
         hasMap: businessMapUrl,
+        sameAs: [GOOGLE_RATING.profileUrl],
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { pageMeta } from '@/lib/seo';
+import { JsonLd, businessProvider, pageMeta } from '@/lib/seo';
+import { siteUrl } from '@/lib/config';
 import { SERVICES } from '@/lib/content';
 import { getSettings } from '@/lib/settings';
 
@@ -31,8 +32,28 @@ export default async function ServicePage({ params }: { params: Promise<{ type: 
   if (!info) notFound(); // a real 404, not a 200 page that says "not found"
   const { whatsappNumber } = await getSettings();
   const whatsapp = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi, I would like a quote for a ${info.name.toLowerCase()}.`)}`;
+  const url = `${siteUrl}/services/${type}`;
   return (
     <div className="page-narrow">
+      <JsonLd data={[
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: info.name,
+          description: info.intro,
+          url,
+          provider: businessProvider,
+          areaServed: ['Tamil Nadu', 'Bangalore', 'Puducherry'],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+            { '@type': 'ListItem', position: 2, name: info.name, item: url },
+          ],
+        },
+      ]} />
       <h1>{info.name}</h1>
       <p>{info.intro}</p>
       <ul>{info.points.map((p) => <li key={p}>{p}</li>)}</ul>
