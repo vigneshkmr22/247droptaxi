@@ -9,6 +9,15 @@ import { siteUrl } from '@/lib/config';
 import { getSettings } from '@/lib/settings';
 import { inr, num } from '@/lib/format';
 import type { CityDetail } from '@/lib/types';
+import { fallbackActiveCityRows } from '@/lib/fallback-data';
+
+// ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
+export const revalidate = 21600;
+
+// Prerender every active city from the bundled snapshot; new cities render on demand, then ISR.
+export function generateStaticParams() {
+  return fallbackActiveCityRows().map((c) => ({ slug: c.slug }));
+}
 
 async function load(slug: string): Promise<CityDetail | null> {
   try {

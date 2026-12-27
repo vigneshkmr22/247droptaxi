@@ -5,6 +5,13 @@ import { pageMeta } from '@/lib/seo';
 import { SERVICES } from '@/lib/content';
 import { getSettings } from '@/lib/settings';
 
+// ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
+export const revalidate = 21600;
+
+export function generateStaticParams() {
+  return Object.keys(SERVICES).map((type) => ({ type }));
+}
+
 const find = (type: string) => (Object.prototype.hasOwnProperty.call(SERVICES, type) ? SERVICES[type] : undefined);
 
 export async function generateMetadata({ params }: { params: Promise<{ type: string }> }): Promise<Metadata> {

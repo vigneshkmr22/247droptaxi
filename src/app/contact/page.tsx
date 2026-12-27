@@ -2,6 +2,9 @@ import { pageMeta } from '@/lib/seo';
 import { getSettings } from '@/lib/settings';
 import { OPERATOR_NAME, businessAddress, businessMapUrl, supportEmail } from '@/lib/config';
 
+// ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
+export const revalidate = 21600;
+
 export const metadata = pageMeta({
   title: 'Contact us | 247 Drop Taxi',
   description: 'Call, WhatsApp or email 247 Drop Taxi to book a one way drop taxi or outstation cab. Office in Vandalur, Chennai, open 24x7.',

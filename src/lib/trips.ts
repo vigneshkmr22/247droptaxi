@@ -2,7 +2,7 @@ import 'server-only';
 import { CITY_MATCH_KM, MAX_ROUND_TRIP_DAYS, PACKAGE_OFF_MESSAGE } from './config';
 import { ApiError } from './http';
 import { quote, quoteRoundTrip, quotePackage, findPackage } from './fare';
-import { activeCityRows, activeVehicles, cheapestVehicleAndGst, citiesOfRouteSlug, routeBySlug, routeByCities, routeResponse, type CityRow } from './catalog';
+import { activeCityRows, activeVehicles, cheapestVehicleAndGst, citiesOfRouteSlug, routeBySlug, routeByCities, routeResponse, warmCatalog, type CityRow } from './catalog';
 import { checkedKm, haversineKm, roughDistance } from './geo';
 import * as google from './google';
 import { getSettings } from './settings';
@@ -204,6 +204,7 @@ export async function resolveCities(fromSlug: string, toSlug: string | null | un
 
 /** Route page data. A pair with no stored route is priced from the two cities, like the booking dropdowns do. */
 export async function routePage(slug: string): Promise<RouteResponse> {
+  await warmCatalog();
   const stored = await routeBySlug(slug);
   if (stored) return routeResponse(stored);
   const pair = await citiesOfRouteSlug(slug);

@@ -6,6 +6,9 @@ import { googleEnabled } from '@/lib/google';
 import { getSettings } from '@/lib/settings';
 import { GOOGLE_REVIEWS } from '@/lib/reviews';
 
+// ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
+export const revalidate = 21600;
+
 export const metadata = pageMeta({
   title: 'Drop Taxi & Outstation Cabs - One Way Taxi in Tamil Nadu, Bangalore & Pondicherry | 247 Drop Taxi',
   description: 'Book a one way drop taxi or outstation cab across Tamil Nadu, Bangalore and Pondicherry. Pay only for one way, with the fare for every car type shown before you book. 50+ cars, 24x7.',

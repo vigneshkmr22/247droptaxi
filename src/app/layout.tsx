@@ -5,10 +5,12 @@ import { TickerBar } from '@/components/TickerBar';
 import { FabStack, SiteFooter } from '@/components/SiteFooter';
 import { ScrollTop } from '@/components/ScrollTop';
 import { getSettings } from '@/lib/settings';
-import { siteUrl } from '@/lib/config';
+import { fallbackSupportPhone, fallbackWhatsappNumber, siteUrl } from '@/lib/config';
 
-// Pages read live data (staff-editable rates, switches and contact numbers), so nothing is built ahead of time.
-export const dynamic = 'force-dynamic';
+// Public pages are ISR (revalidate = 21600 on each page) and catalogue reads are cached for
+// hours, so visitors do not wake Neon on every request. Do not add force-dynamic here: it
+// would make every page dynamic again and burn the Neon Free quota. /admin opts back into
+// force-dynamic itself.
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,7 +23,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // On a brand-new database the tables do not exist yet; keep the layout rendering so /admin can run the first-time setup.
-  const { supportPhone, whatsappNumber } = await getSettings().catch(() => ({ supportPhone: '', whatsappNumber: '' }));
+  const { supportPhone, whatsappNumber } = await getSettings().catch(() => ({ supportPhone: fallbackSupportPhone, whatsappNumber: fallbackWhatsappNumber }));
   return (
     <html lang="en">
       <head>

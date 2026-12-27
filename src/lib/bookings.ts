@@ -5,7 +5,7 @@ import { sendBookingNotifications } from './notify';
 import { ApiError } from './http';
 import { query, one } from './db';
 import { quote, findPackage } from './fare';
-import { citiesOfRouteSlug, cheapestVehicleAndGst, routeBySlug, routeByCities, vehicleById } from './catalog';
+import { citiesOfRouteSlug, cheapestVehicleAndGst, routeBySlug, routeByCities, vehicleById, warmCatalog } from './catalog';
 import { resolveCities, resolvePlaces, type TripInfo } from './trips';
 import { BOOKING_STATUSES, type BookingRequest, type BookingResponse, type TripKind } from './types';
 
@@ -73,6 +73,7 @@ export async function createBooking(req: BookingRequest, ip?: string): Promise<B
   const common = validateCommon(req as unknown as Record<string, unknown>, { futureOnly: true });
   if (typeof req.vehicleId !== 'number') bad('vehicleId is required');
 
+  await warmCatalog();
   // a route page for a pair with no stored route (e.g. ambur-to-chennai-taxi) is booked as a city to city trip
   const storedRoute = byRoute ? await routeBySlug(req.routeSlug!) : null;
   if (byRoute && !storedRoute) {
@@ -107,6 +108,24 @@ export async function createBooking(req: BookingRequest, ip?: string): Promise<B
   }
 
   const ref = newReference();
+  // Save the booking when the database is reachable. This must never lose the lead: if Neon is
+  // quota-suspended or otherwise down, log it and still send the office/customer notifications
+  // below and return the reference, so the customer can be confirmed by phone/WhatsApp.
+  try {
+    await query(
+      `INSERT INTO bookings (reference, trip_type, route_id, from_label, to_label, from_place_id, to_place_id,
+         distance_km, vehicle_type_id, customer_name, mobile, email, pickup_date, pickup_time, return_date,
+         package_hours, package_km, passengers, luggage, pickup_address, notes, total_amount)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)`,
+      [ref, type, trip.routeId, trip.fromLabel, trip.toLabel, trip.fromPlaceId, trip.toPlaceId,
+        trip.distanceKm, vehicle!.id, common.customerName, common.mobile, common.email, common.pickupDate,
+        common.pickupTime, type === 'ROUND_TRIP' ? (req.returnDate ?? null) : null,
+        type === 'PACKAGE' ? (req.packageHours ?? null) : null, packageKm, common.passengers, common.luggage,
+        common.pickupAddress, common.notes, total],
+    );
+  } catch (e) {
+    console.error(`Booking ${ref} could not be saved to the database; notifications still sent`, e);
+  }
   // email and WhatsApp the office and the customer after the response has gone out, so the customer never waits for it
   after(() => sendBookingNotifications({
     reference: ref, tripType: type, from: trip.fromLabel, to: trip.toLabel, vehicle: vehicle!.name, total,

@@ -10,8 +10,12 @@ async function open(): Promise<Runner> {
     const { neon } = await import('@neondatabase/serverless');
     const sql = neon(url);
     // the neon function takes a plain query string with $1, $2 placeholders followed by the parameter array
-    const run = sql as unknown as (text: string, params: unknown[]) => Promise<Record<string, unknown>[]>;
-    return (text, params) => run(text, params);
+    const run = sql as unknown as (
+      text: string, params: unknown[], opts?: { fetchOptions?: Record<string, unknown> },
+    ) => Promise<Record<string, unknown>[]>;
+    // Bound every query: a hanging database must fail fast so public pages can serve their
+    // bundled fallback instead of timing out (quota errors already return immediately).
+    return (text, params) => run(text, params, { fetchOptions: { signal: AbortSignal.timeout(10_000) } });
   }
   if (process.env.VERCEL) {
     throw new Error('DATABASE_URL is not set. Add a Postgres database to the Vercel project.');

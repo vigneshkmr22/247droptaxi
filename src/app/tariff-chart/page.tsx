@@ -2,6 +2,9 @@ import { pageMeta } from '@/lib/seo';
 import { tariff } from '@/lib/catalog';
 import { inr, num } from '@/lib/format';
 
+// ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
+export const revalidate = 21600;
+
 export const metadata = pageMeta({
   title: 'Drop Taxi & Outstation Cab Tariff - Rate per km | 247 Drop Taxi',
   description: 'Rate per km for every car type, minimum billed distance, driver allowance and GST for one way drop taxi trips.',

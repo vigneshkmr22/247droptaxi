@@ -1,13 +1,28 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import { query, one } from './db';
-import { cached } from './cache';
+import { cached, CATALOG_TTL_MS, DB_CACHE_TAG } from './cache';
 import { getSettings } from './settings';
 import { fareConfig } from './config';
 import { quote, type Vehicle } from './fare';
 import { ApiError } from './http';
 import type { City, CityDetail, CityImageInfo, Faq, RouteItem, RouteResponse, Tariff } from './types';
 import { roughDistance } from './geo';
-import { addedPhotosReady } from './added-photos';
+import {
+  fallbackActiveCityRows, fallbackCityRowBySlug, fallbackFaqs, fallbackImageRows,
+  fallbackRouteRows, fallbackVehicleRows,
+} from './fallback-data';
+
+// Public catalogue reads are cached for 6 hours, shared across instances through Next's data
+// cache (unstable_cache) plus a per-instance layer in lib/cache.ts. That keeps Neon asleep
+// between revalidations, which is what makes the Free plan's 100 CU-hours last the month.
+// Admin edits clear the caches; anything missed appears within 6 hours (settings: 1 hour).
+// If Neon cannot be read at all (quota suspended/outage), the bundled data/*.json snapshot is
+// served instead, retrying the database after 15 minutes. Public reads never write.
+
+const REVALIDATE_S = CATALOG_TTL_MS / 1000;
+const shared = <T>(key: string, load: () => Promise<T>) =>
+  unstable_cache(load, [key], { revalidate: REVALIDATE_S, tags: [DB_CACHE_TAG] });
 
 interface VehicleRow {
   id: number; name: string; seats: number; rate_per_km: number; driver_allowance: number;
@@ -24,12 +39,17 @@ export const toVehicle = (r: VehicleRow): Vehicle => ({
   roundTripDriverAllowance: Number(r.round_trip_driver_allowance), imageFile: r.image_file, active: r.is_active,
 });
 
+const loadVehicleRows = shared('vehicle-rows', () =>
+  query<VehicleRow>(`SELECT ${VEHICLE_COLS} FROM vehicle_types WHERE is_active ORDER BY rate_per_km, id`));
+
 /** Active vehicles ordered by rate, so the first one gives the lowest total. */
 export function activeVehicles(): Promise<Vehicle[]> {
-  return cached('vehicles', async () =>
-    (await query<VehicleRow>(`SELECT ${VEHICLE_COLS} FROM vehicle_types WHERE is_active ORDER BY rate_per_km, id`)).map(toVehicle));
+  return cached('vehicles', async () => (await loadVehicleRows()).map(toVehicle), {
+    fallback: () => fallbackVehicleRows().map(toVehicle),
+  });
 }
 
+/** Every vehicle, live from the database, for /admin. */
 export async function allVehicles(): Promise<Vehicle[]> {
   return (await query<VehicleRow>(`SELECT ${VEHICLE_COLS} FROM vehicle_types ORDER BY id`)).map(toVehicle);
 }
@@ -37,8 +57,15 @@ export async function allVehicles(): Promise<Vehicle[]> {
 export async function vehicleById(id: number): Promise<Vehicle | null> {
   const hit = (await activeVehicles()).find((v) => v.id === id);
   if (hit) return hit;
-  const r = await one<VehicleRow>(`SELECT ${VEHICLE_COLS} FROM vehicle_types WHERE id = $1`, [id]);
-  return r ? toVehicle(r) : null;
+  try {
+    const r = await one<VehicleRow>(`SELECT ${VEHICLE_COLS} FROM vehicle_types WHERE id = $1`, [id]);
+    return r ? toVehicle(r) : null;
+  } catch (e) {
+    // Database down and the vehicle is not in the cached/fallback active list: treat as unknown
+    // rather than crashing a booking or admin request.
+    console.error('vehicleById database read failed', e);
+    return null;
+  }
 }
 
 export interface CityRow {
@@ -47,8 +74,24 @@ export interface CityRow {
 }
 const CITY_COLS = `id, name, slug, state, latitude::float8 AS latitude, longitude::float8 AS longitude, description, details, popular_spots, is_active`;
 
-export const activeCityRows = () => cached('cities', () => query<CityRow>(`SELECT ${CITY_COLS} FROM cities WHERE is_active ORDER BY name`));
-export const cityRowBySlug = (slug: string) => one<CityRow>(`SELECT ${CITY_COLS} FROM cities WHERE slug = $1`, [slug]);
+const loadCityRows = shared('city-rows', () =>
+  query<CityRow>(`SELECT ${CITY_COLS} FROM cities WHERE is_active ORDER BY name`));
+
+export const activeCityRows = (): Promise<CityRow[]> =>
+  cached('cities', () => loadCityRows(), { fallback: fallbackActiveCityRows });
+
+export async function cityRowBySlug(slug: string): Promise<CityRow | null> {
+  const hit = (await activeCityRows()).find((c) => c.slug === slug);
+  if (hit) return hit;
+  // Not an active city in the cache: it may be inactive, newly added, or only in the fallback
+  // snapshot. One live lookup keeps admin/booking behaviour correct without a query per page.
+  try {
+    return await one<CityRow>(`SELECT ${CITY_COLS} FROM cities WHERE slug = $1`, [slug]);
+  } catch (e) {
+    console.error('cityRowBySlug database read failed; using fallback snapshot', e);
+    return fallbackCityRowBySlug(slug);
+  }
+}
 
 export interface RouteRow {
   id: number; slug: string; distance_km: number; duration_minutes: number; highway: string | null; toll_plazas: number;
@@ -58,14 +101,28 @@ const ROUTE_SELECT = `SELECT r.id, r.slug, r.distance_km::float8 AS distance_km,
   r.summary_text, r.is_indexable, fc.slug AS from_slug, tc.slug AS to_slug, fc.name AS from_name, tc.name AS to_name
   FROM routes r JOIN cities fc ON fc.id = r.from_city_id JOIN cities tc ON tc.id = r.to_city_id`;
 
-export const routeBySlug = (slug: string) => one<RouteRow>(`${ROUTE_SELECT} WHERE r.slug = $1`, [slug]);
-export const routeByCities = (from: string, to: string) =>
-  one<RouteRow>(`${ROUTE_SELECT} WHERE fc.slug = $1 AND tc.slug = $2`, [from, to]);
+// All stored routes in one cached read (~244 rows); every route lookup below is then in-memory
+// instead of a database query per route page, quote or sitemap request.
+const loadRouteRows = shared('route-rows', () => query<RouteRow>(`${ROUTE_SELECT} ORDER BY r.slug`));
+
+export const routeRows = (): Promise<RouteRow[]> =>
+  cached('routes', () => loadRouteRows(), { fallback: fallbackRouteRows });
+
+export async function routeBySlug(slug: string): Promise<RouteRow | null> {
+  return (await routeRows()).find((r) => r.slug === slug) ?? null;
+}
+
+export async function routeByCities(from: string, to: string): Promise<RouteRow | null> {
+  return (await routeRows()).find((r) => r.from_slug === from && r.to_slug === to) ?? null;
+}
+
+interface ImageRow { city_id: number; file_name: string; credit: string | null; source_url: string | null }
+
+const loadImageRows = shared('image-rows', () =>
+  query<ImageRow>('SELECT city_id, file_name, credit, source_url FROM city_images ORDER BY city_id, sort_order, id'));
 
 async function imagesByCity(): Promise<Map<number, CityImageInfo[]>> {
-  const rows = await query<{ city_id: number; file_name: string; credit: string | null; source_url: string | null }>(
-    'SELECT city_id, file_name, credit, source_url FROM city_images ORDER BY city_id, sort_order, id',
-  );
+  const rows = await cached('city-images', () => loadImageRows(), { fallback: fallbackImageRows });
   const map = new Map<number, CityImageInfo[]>();
   for (const r of rows) {
     const list = map.get(Number(r.city_id)) ?? [];
@@ -79,17 +136,20 @@ const spots = (c: CityRow): string[] => (Array.isArray(c.popular_spots) ? c.popu
 
 /** Active cities for the dropdowns, city cards and sitemap. `hasRoutes` is true when the city is on any stored route. */
 export async function activeCities(): Promise<City[]> {
-  await addedPhotosReady();
-  const [cities, images, withRoutes] = await Promise.all([
-    activeCityRows(),
-    imagesByCity(),
-    query<{ slug: string }>(`SELECT DISTINCT c.slug FROM cities c JOIN routes r ON r.from_city_id = c.id OR r.to_city_id = c.id`),
-  ]);
-  const has = new Set(withRoutes.map((r) => r.slug));
+  const [cities, images, routes] = await Promise.all([activeCityRows(), imagesByCity(), routeRows()]);
+  const has = new Set(routes.flatMap((r) => [r.from_slug, r.to_slug]));
   return cities.map((c) => ({
     name: c.name, slug: c.slug, state: c.state, description: c.description, popularSpots: spots(c),
     images: images.get(Number(c.id)) ?? [], hasRoutes: has.has(c.slug),
   }));
+}
+
+/**
+ * Loads every cached catalogue read in parallel. Call before sequential lookups so a slow or
+ * hanging database costs one timeout total, not one per loader in sequence.
+ */
+export async function warmCatalog(): Promise<void> {
+  await Promise.all([activeVehicles(), activeCityRows(), routeRows(), imagesByCity(), getSettings()]);
 }
 
 export async function cheapestVehicleAndGst() {
@@ -98,29 +158,31 @@ export async function cheapestVehicleAndGst() {
 }
 
 /** Every stored route (both directions) is open to search engines; these slugs feed the sitemap. */
-export const storedRouteSlugs = () => query<{ slug: string }>('SELECT slug FROM routes ORDER BY slug');
+export async function storedRouteSlugs(): Promise<{ slug: string }[]> {
+  return (await routeRows()).map((r) => ({ slug: r.slug }));
+}
 
 /** The featured routes (is_indexable, one direction per pair), each with the lowest total fare; feeds the home page list. */
 export async function indexableRoutes(): Promise<RouteItem[]> {
-  const { cheapest, gstRate } = await cheapestVehicleAndGst();
-  const rows = await query<RouteRow>(`${ROUTE_SELECT} WHERE r.is_indexable ORDER BY r.slug`);
-  return rows.map((r) => ({
-    slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km),
-    fromFare: cheapest ? quote(Number(r.distance_km), cheapest, gstRate).total : null,
-  }));
+  const [{ cheapest, gstRate }, rows] = await Promise.all([cheapestVehicleAndGst(), routeRows()]);
+  return rows
+    .filter((r) => r.is_indexable)
+    .map((r) => ({
+      slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km),
+      fromFare: cheapest ? quote(Number(r.distance_km), cheapest, gstRate).total : null,
+    }));
 }
 
 /** One city with its overview and a fare entry for every other active city (stored route, or a rough estimate). */
 export async function cityDetail(slug: string): Promise<CityDetail> {
-  await addedPhotosReady();
+  await warmCatalog();
   const city = await cityRowBySlug(slug);
   if (!city || !city.is_active) throw new ApiError(404, 'City not found');
   const [{ cheapest, gstRate }, all, stored, images] = await Promise.all([
     cheapestVehicleAndGst(),
     activeCityRows(),
-    query<RouteRow>(`${ROUTE_SELECT} WHERE fc.slug = $1 ORDER BY r.slug`, [slug]),
-    query<{ file_name: string; credit: string | null; source_url: string | null }>(
-      'SELECT file_name, credit, source_url FROM city_images WHERE city_id = $1 ORDER BY sort_order, id', [city.id]),
+    routeRows().then((rows) => rows.filter((r) => r.from_slug === slug)),
+    imagesByCity().then((m) => m.get(Number(city.id)) ?? []),
   ]);
   const byTo = new Map(stored.map((r) => [r.to_slug, r]));
   const routes: RouteItem[] = all
@@ -138,14 +200,12 @@ export async function cityDetail(slug: string): Promise<CityDetail> {
   const hasRoutes = routes.length > 0;
   return {
     name: city.name, slug: city.slug, state: city.state, description: city.description, details: city.details,
-    popularSpots: spots(city), hasRoutes, routes,
-    images: images.map((i) => ({ fileName: i.file_name, credit: i.credit, sourceUrl: i.source_url })),
+    popularSpots: spots(city), hasRoutes, routes, images,
   };
 }
 
 export async function routeResponse(r: RouteRow): Promise<RouteResponse> {
-  const { gstRate } = await cheapestVehicleAndGst();
-  const vehicles = await activeVehicles();
+  const [{ gstRate }, vehicles] = await Promise.all([cheapestVehicleAndGst(), activeVehicles()]);
   return {
     slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km), durationMinutes: Number(r.duration_minutes),
     highway: r.highway, tollPlazas: Number(r.toll_plazas), summary: r.summary_text, indexable: true,
@@ -163,8 +223,10 @@ export async function routeQuote(from: string, to: string): Promise<RouteRespons
 export async function citiesOfRouteSlug(slug: string): Promise<[CityRow, CityRow] | null> {
   if (!slug.endsWith('-taxi')) return null;
   const core = slug.slice(0, -'-taxi'.length);
+  const bySlug = new Map((await activeCityRows()).map((c) => [c.slug, c]));
   for (let i = core.indexOf('-to-'); i > 0; i = core.indexOf('-to-', i + 1)) {
-    const [a, b] = await Promise.all([cityRowBySlug(core.slice(0, i)), cityRowBySlug(core.slice(i + 4))]);
+    const a = bySlug.get(core.slice(0, i));
+    const b = bySlug.get(core.slice(i + 4));
     if (a?.is_active && b?.is_active && a.slug !== b.slug) return [a, b];
   }
   return null;
@@ -182,8 +244,11 @@ export async function tariff(): Promise<Tariff> {
   };
 }
 
-export async function sharedFaqs(): Promise<Faq[]> {
-  return query<Faq>('SELECT question, answer FROM route_faqs WHERE route_id IS NULL ORDER BY sort_order, id');
+const loadFaqs = shared('faqs', () =>
+  query<Faq>('SELECT question, answer FROM route_faqs WHERE route_id IS NULL ORDER BY sort_order, id'));
+
+export function sharedFaqs(): Promise<Faq[]> {
+  return cached('faqs', () => loadFaqs(), { fallback: fallbackFaqs });
 }
 
 export async function contactInfo() {

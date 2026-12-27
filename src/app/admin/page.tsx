@@ -3,6 +3,9 @@ import { pageMeta } from '@/lib/seo';
 import { activeCities } from '@/lib/catalog';
 import { fareConfig } from '@/lib/config';
 
+// Staff page: always live, never ISR-cached.
+export const dynamic = 'force-dynamic';
+
 export const metadata = pageMeta({ title: 'Admin | 247 Drop Taxi', description: 'Staff admin.', path: '/admin', indexable: false });
 
 export default async function AdminPage() {

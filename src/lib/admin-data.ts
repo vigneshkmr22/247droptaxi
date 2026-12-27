@@ -111,6 +111,7 @@ export async function addCityImage(slug: string, file: unknown, credit: unknown,
     await deleteImage(name);
     throw e;
   }
+  clearCaches();
   return cityRow(city);
 }
 
@@ -119,5 +120,6 @@ export async function removeCityImage(slug: string, imageId: number) {
   const image = await one<{ file_name: string }>('DELETE FROM city_images WHERE id = $1 AND city_id = $2 RETURNING file_name', [imageId, city.id]);
   if (!image) throw new ApiError(404, 'Image not found');
   await deleteImage(image.file_name);
+  clearCaches();
   return cityRow(city);
 }

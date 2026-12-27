@@ -56,3 +56,23 @@ Set `RESEND_API_KEY` and `BOOKING_ALERT_EMAIL` (comma separated for several peop
 - Policy and service pages (`src/lib/content.ts`) are placeholders to replace before launch.
 - The route-map preview endpoints of the old backend (`/api/route-preview`, `/api/city-route-preview`) were not ported: no page used them.
 - Bookings are saved with status PENDING. There is no payment, login or OTP yet.
+
+## Staying within the Neon Free quota
+
+Neon Free includes 100 CU-hours/month. If public pages query Neon on every visit the compute
+never scales to zero and the quota runs out, after which Neon returns HTTP 402 and (before
+this change) the whole site showed an application error.
+
+- Public pages are ISR (`revalidate = 21600`, 6 hours) and catalogue reads (cities, routes,
+  vehicles, images, FAQs) are cached for 6 hours, settings for 1 hour, shared across instances
+  via Next's data cache. Admin edits clear the caches; anything missed appears within the TTL.
+- If Neon cannot be read, public pages serve the bundled `data/*.json` snapshot plus the
+  fallback phone/WhatsApp numbers, retrying the database after 15 minutes. Bookings still send
+  office/customer notifications even if saving to the database fails.
+- Public reads never write. Bundled photos are only inserted by the seed/admin setup.
+- Review any cron schedules in the Vercel dashboard (Project > Settings > Cron Jobs / Schedules):
+  there are no cron endpoints in this codebase, so schedules named e.g. cleanup, daily-digest,
+  trial-reminder or sitemap-refresh either hit public pages or are leftovers. Disable anything
+  that regularly hits database-backed URLs; the sitemap no longer needs refreshing by cron.
+- Keep Neon compute at the smallest size with scale-to-zero on, and delete unused preview
+  branches, to stretch the Free quota. Upgrading Neon remains the fix if traffic outgrows it.

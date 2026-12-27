@@ -25,6 +25,11 @@ const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? '';
 const useConfigured = configuredUrl && !(process.env.NODE_ENV === 'production' && /localhost|127\.0\.0\.1/.test(configuredUrl));
 export const siteUrl = (useConfigured ? configuredUrl : process.env.NODE_ENV === 'production' ? PRODUCTION_URL : 'http://localhost:3000').replace(/\/$/, '');
 export const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || '247droptaxii@gmail.com';
+// Contact numbers shown when the database cannot be read (e.g. Neon quota suspended). The live
+// numbers are staff-editable in /admin (app_settings); these are only the outage fallback, so keep
+// them in step with the office number (also used for booking notifications in lib/notify.ts).
+export const fallbackSupportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE || '+917200345635';
+export const fallbackWhatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '917200345635').replace(/\D/g, '');
 // The postal address, split so the structured data (JSON-LD) can use the parts
 export const businessPostal = { street: '1/501, Loganathan Nagar', locality: 'Vandalur', region: 'Tamil Nadu', postalCode: '600048' };
 export const businessAddress = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS

@@ -11,11 +11,18 @@ import { ApiError } from '@/lib/http';
 import { siteUrl } from '@/lib/config';
 import { formatDuration, inr, num } from '@/lib/format';
 import type { RouteResponse } from '@/lib/types';
+import { fallbackRouteRows } from '@/lib/fallback-data';
 
 // Matches clean URLs such as /chennai-to-coimbatore-taxi; anything else is a 404
 const ROUTE_SLUG = /^[a-z0-9-]+-to-[a-z0-9-]+-taxi$/;
 
 export const revalidate = 21600; // Cache for 6 hours
+
+// Prerender every stored route (from the bundled snapshot, so the build needs no database);
+// estimated city-pair slugs not listed here are still rendered on demand and then ISR-cached.
+export function generateStaticParams() {
+  return fallbackRouteRows().map((r) => ({ slug: r.slug }));
+}
 
 async function load(slug: string): Promise<RouteResponse | null> {
   if (!ROUTE_SLUG.test(slug)) notFound();

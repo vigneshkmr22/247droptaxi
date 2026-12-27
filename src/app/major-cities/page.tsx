@@ -2,6 +2,9 @@ import { CityCard } from '@/components/CityCard';
 import { pageMeta } from '@/lib/seo';
 import { activeCities } from '@/lib/catalog';
 
+// ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
+export const revalidate = 21600;
+
 export const metadata = pageMeta({
   title: 'Cities We Serve - Drop Taxi & Outstation Cabs | 247 Drop Taxi',
   description: 'Cities we serve in Tamil Nadu, Bangalore and Pondicherry with popular places to visit and one way drop taxi routes.',

@@ -1,9 +1,9 @@
 import { api, ApiError, readJson, requireAdmin } from '@/lib/http';
 import { fareConfig } from '@/lib/config';
-import { getSettings, saveSetting } from '@/lib/settings';
+import { getSettingsLive, saveSetting } from '@/lib/settings';
 
 async function view() {
-  return { ...(await getSettings()), gstRate: fareConfig.gstRate };
+  return { ...(await getSettingsLive()), gstRate: fareConfig.gstRate };
 }
 
 export const GET = api(async (req) => {

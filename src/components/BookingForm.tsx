@@ -25,7 +25,7 @@ interface TripView {
 /** Set once the reload check has run for this document load, so later visits to the page inside the app are left alone. */
 let reloadChecked = false;
 
-export function BookingForm({ params, gst }: { params: Record<string, string>; gst: boolean }) {
+export function BookingForm({ params, gst, supportPhone = '', whatsappNumber = '' }: { params: Record<string, string>; gst: boolean; supportPhone?: string; whatsappNumber?: string }) {
   const kind: TripKind = params.type === 'round' ? 'ROUND_TRIP' : params.type === 'package' ? 'PACKAGE' : 'ONE_WAY';
   const today = useMemo(() => localDate(), []);
   const pickup = params.from;
@@ -71,6 +71,26 @@ export function BookingForm({ params, gst }: { params: Record<string, string>; g
   }, [router]);
 
   const heading = kind === 'ROUND_TRIP' ? 'Book your round trip taxi' : kind === 'PACKAGE' ? 'Book your package taxi' : 'Book your one way drop taxi';
+
+  // If pricing/booking fails (e.g. database quota), the lead must not be lost: offer WhatsApp
+  // with the trip and customer details already filled in, plus a call option.
+  const contactFallback = (t?: TripView | null) => {
+    if (!whatsappNumber && !supportPhone) return null;
+    const lines = [
+      'Hi, I would like to book a drop taxi.',
+      t ? `Trip: ${t.from} to ${t.to} (${t.distanceKm} km)` : '',
+      form.customerName ? `Name: ${form.customerName}` : '',
+      form.mobile ? `Mobile: ${form.mobile}` : '',
+      form.pickupDate ? `Pickup: ${form.pickupDate} ${form.pickupTime}` : '',
+      form.pickupAddress ? `Pickup address: ${form.pickupAddress}` : '',
+    ].filter(Boolean).join('\n');
+    return (
+      <p>
+        {whatsappNumber && <a className="btn" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines)}`} target="_blank" rel="noopener">Send booking on WhatsApp</a>}{' '}
+        {supportPhone && <a className="btn" href={`tel:${supportPhone}`}>Call {supportPhone}</a>}
+      </p>
+    );
+  };
 
   function show(t: TripView) {
     const wanted = Number(params.vehicle);
@@ -265,7 +285,7 @@ export function BookingForm({ params, gst }: { params: Record<string, string>; g
             <label htmlFor="notes">Notes (optional)</label>
             <input id="notes" name="notes" maxLength={500} value={form.notes} onChange={(e) => set('notes', e.target.value)} />
 
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && <><p className="error" role="alert">{error}</p>{contactFallback(trip)}</>}
 
             <div className="book-bar">
               {(() => {
@@ -292,6 +312,7 @@ export function BookingForm({ params, gst }: { params: Record<string, string>; g
       ) : loadError ? (
         <>
           <p className="error" role="alert">{loadError}</p>
+          {contactFallback(null)}
           <p><Link href="/">Search again</Link></p>
         </>
       ) : loading ? (
