@@ -10,6 +10,7 @@ import { getSettings } from '@/lib/settings';
 import { inr, num } from '@/lib/format';
 import { cityImageUrl, type CityDetail } from '@/lib/types';
 import { fallbackActiveCityRows } from '@/lib/fallback-data';
+import { HUB_CONTENT } from '@/lib/hub-content';
 
 // ISR: regenerated at most every 6 hours; catalogue reads are cached/fallback-backed.
 export const revalidate = 21600;
@@ -54,6 +55,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const url = `${siteUrl}/city/${c.slug}`;
   const whatsapp = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi, I would like a quote for a one way drop taxi from ${c.name}.`)}`;
   const credited = c.images.filter((i) => i.credit);
+  const hub = HUB_CONTENT[c.slug];
   return (
     <div className="page-city">
       <JsonLd data={[
@@ -66,6 +68,14 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           containedInPlace: { '@type': 'AdministrativeArea', name: c.state },
           touristAttraction: c.popularSpots.map((name) => ({ '@type': 'TouristAttraction', name })),
         },
+        ...(hub ? [{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: hub.faqs.map((f) => ({
+            '@type': 'Question', name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        }] : []),
         {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
@@ -102,6 +112,27 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <ul className="spot-list">{c.popularSpots.map((s) => <li key={s}>{s}</li>)}</ul>
         </>
       )}
+      {hub && (
+        <>
+          <h2>One way taxi from {c.name}</h2>
+          {hub.intro.map((p) => <p key={p}>{p}</p>)}
+          <h2>Pickup points in {c.name}</h2>
+          <ul>
+            {hub.pickupPoints.map((p) => (
+              <li key={p.name}><strong>{p.name}</strong> — {p.note}</li>
+            ))}
+          </ul>
+          <h2>Travel tips for {c.name} trips</h2>
+          <ul>
+            {hub.tips.map((tip) => <li key={tip}>{tip}</li>)}
+          </ul>
+          <p>
+            Planning a longer trip across the state? See our{' '}
+            <Link href="/one-way-taxi-tamil-nadu">one way taxi in Tamil Nadu</Link> guide for fares,
+            popular routes and booking steps.
+          </p>
+        </>
+      )}
 
       <h2>One way drop taxi and outstation cabs from {c.name}</h2>
       {c.routes.length ? (
@@ -125,6 +156,17 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <p>We have not published routes from {c.name} yet. Message us your drop city and date and we will quote the trip.</p>
           <p><a className="btn" href={whatsapp}>Get a quote on WhatsApp</a></p>
         </>
+      )}
+      {hub && (
+        <section className="route-faq">
+          <h2>{c.name} drop taxi: frequently asked questions</h2>
+          {hub.faqs.map((f) => (
+            <details key={f.question}>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </section>
       )}
       {credited.length > 0 && (
         <p className="note photo-credits">

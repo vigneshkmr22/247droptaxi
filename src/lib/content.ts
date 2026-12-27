@@ -72,5 +72,5 @@ export const SERVICES: Record<string, ServiceInfo> = {
   },
 };
 
-export const STATIC_PAGES = ['', 'tariff-chart', 'major-cities', 'faq', 'about-us', 'contact', 'terms', 'cancellation', 'refund-policy',
+export const STATIC_PAGES = ['', 'one-way-taxi-tamil-nadu', 'tariff-chart', 'major-cities', 'faq', 'about-us', 'contact', 'terms', 'cancellation', 'refund-policy',
   'services/drop-taxi', 'services/round-trip-taxi', 'services/package-trip', 'services/local-trip'];

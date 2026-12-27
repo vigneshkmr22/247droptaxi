@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { TickerBar } from '@/components/TickerBar';
@@ -25,16 +26,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a0b0e' };
 
+// Self-hosted via next/font (no render-blocking Google Fonts stylesheet, no layout shift).
+// Only the weights globals.css actually uses: Jakarta 400-800, Playfair 700 for headings.
+const sans = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-sans', display: 'swap' });
+const serif = Playfair_Display({ subsets: ['latin'], weight: ['700'], variable: '--font-serif', display: 'swap' });
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // On a brand-new database the tables do not exist yet; keep the layout rendering so /admin can run the first-time setup.
   const { supportPhone, whatsappNumber } = await getSettings().catch(() => ({ supportPhone: fallbackSupportPhone, whatsappNumber: fallbackWhatsappNumber }));
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <SiteHeader phone={supportPhone} />
         <TickerBar />

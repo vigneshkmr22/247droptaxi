@@ -172,6 +172,20 @@ export async function indexableRoutes(): Promise<RouteItem[]> {
     }));
 }
 
+/** Stored routes for the given slugs, in the order asked for, each with the lowest total fare. Missing slugs are skipped. */
+export async function routesBySlugs(slugs: string[]): Promise<RouteItem[]> {
+  const [{ cheapest, gstRate }, rows] = await Promise.all([cheapestVehicleAndGst(), routeRows()]);
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  return slugs.flatMap((slug) => {
+    const r = bySlug.get(slug);
+    if (!r) return [];
+    return [{
+      slug: r.slug, from: r.from_name, to: r.to_name, distanceKm: Number(r.distance_km),
+      fromFare: cheapest ? quote(Number(r.distance_km), cheapest, gstRate).total : null,
+    }];
+  });
+}
+
 /** Destinations travellers ask for most, so city pages lead with them instead of alphabetical order. */
 const POPULAR_DESTINATIONS = ['bangalore', 'chennai', 'pondicherry', 'coimbatore', 'madurai', 'ooty', 'salem',
   'trichy', 'kodaikanal', 'vellore', 'thanjavur', 'rameswaram', 'kanniyakumari', 'tiruppur', 'erode'];

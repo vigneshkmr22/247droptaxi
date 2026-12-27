@@ -40,6 +40,7 @@ export default async function ServicePage({ params }: { params: Promise<{ type: 
         <>
           <p><Link className="btn" href="/">Check a fare and book</Link></p>
           <p><Link href="/tariff-chart">See the tariff</Link></p>
+          <p><Link href="/one-way-taxi-tamil-nadu">One way taxi in Tamil Nadu: fares, popular routes and how booking works</Link></p>
         </>
       ) : (
         <>

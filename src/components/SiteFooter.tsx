@@ -22,6 +22,7 @@ export function SiteFooter({ phone }: { phone: string }) {
           <h4>Services</h4>
           <ul>
             <li><Link href="/services/drop-taxi">Drop taxi</Link></li>
+            <li><Link href="/one-way-taxi-tamil-nadu">One way taxi in Tamil Nadu</Link></li>
             <li><Link href="/services/round-trip-taxi">Round trip</Link></li>
             <li><Link href="/services/package-trip">Package trip</Link></li>
             <li><Link href="/services/local-trip">Local trip</Link></li>

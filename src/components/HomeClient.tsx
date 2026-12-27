@@ -390,6 +390,22 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
 
       <Testimonials />
 
+      <section className="section">
+        <div className="wrap">
+          <h2 className="section-title">One way taxi in Tamil Nadu</h2>
+          <p>
+            Travelling from Chennai to Pondicherry, Bangalore to Salem, or home to Madurai, Trichy or Coimbatore?
+            A one way drop taxi charges you only for the direction you travel, not for the driver returning empty.
+            Fares are distance-based — rate per km plus driver batta, with tolls and permit fees extra as per
+            actuals — and the total for every car type is shown before you book.
+          </p>
+          <p>
+            Read our <Link href="/one-way-taxi-tamil-nadu">one way taxi in Tamil Nadu guide</Link> for how fares
+            are calculated, popular routes with prices, and airport and railway station pickup.
+          </p>
+        </div>
+      </section>
+
       {rowCities.length > 0 && (
         <section className="section alt">
           <div className="wrap">
