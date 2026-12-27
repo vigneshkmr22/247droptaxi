@@ -8,6 +8,12 @@ export function RouteDetails({ text, from, to, fromSlug, toSlug }: { text: Route
       <section className="route-about">
         <h2>About the {from} to {to} taxi</h2>
         {text.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        {text.sections.map((sec) => (
+          <div key={sec.heading}>
+            <h3>{sec.heading}</h3>
+            {sec.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          </div>
+        ))}
         {text.spots.length > 0 && (
           <>
             <h3>Places to visit in {to}</h3>
@@ -25,7 +31,7 @@ export function RouteDetails({ text, from, to, fromSlug, toSlug }: { text: Route
         ))}
       </section>
       <p className="route-links">
-        <Link href={`/${toSlug}-to-${fromSlug}-taxi`}>{to} to {from} taxi</Link> · <Link href={`/city/${fromSlug}`}>Taxi from {from}</Link> · <Link href={`/city/${toSlug}`}>Taxi from {to}</Link>
+        <Link href={`/${toSlug}-to-${fromSlug}-taxi`}>{to} to {from} taxi</Link> · <Link href={`/city/${fromSlug}`}>Taxi from {from}</Link> · <Link href={`/city/${toSlug}`}>Taxi from {to}</Link> · <Link href="/one-way-taxi-tamil-nadu">One way taxi in Tamil Nadu</Link>
       </p>
     </>
   );

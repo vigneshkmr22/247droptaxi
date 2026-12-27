@@ -3,6 +3,7 @@
 import { formatDuration, inr } from './format';
 import type { Faq, FareQuote } from './types';
 import { routeOverride } from './route-overrides';
+import { deepContent, type DeepSection } from './route-deep-content';
 
 export interface RouteTextInput {
   from: string;
@@ -22,6 +23,7 @@ export interface RouteTextInput {
 
 export interface RouteText {
   paragraphs: string[];
+  sections: DeepSection[];
   spots: string[];
   faqs: Faq[];
 }
@@ -76,6 +78,8 @@ export function buildRouteText(i: RouteTextInput): RouteText {
     answer: `No. 247 Drop Taxi is a one way drop taxi - you pay only for ${from} to ${to}. The car does not come back with you, so you do not pay for the ${to} to ${from} leg the way a round trip service would charge.`,
   });
   if (extra) faqs.push(extra.faq);
+  const deep = deepContent(i.fromSlug, i.toSlug, from, to);
+  if (deep) faqs.push(...deep.faqs);
   faqs.push(
     { question: `Are toll and permit charges included in the ${from} to ${to} fare?`, answer: `No. Toll gates, state permits and hill station charges are extra and paid as per actuals during the trip.` },
   );
@@ -84,5 +88,5 @@ export function buildRouteText(i: RouteTextInput): RouteText {
     { question: `Can I book a round trip or a package from ${from}?`, answer: `Yes. Choose Round Trip or Package on the home page, enter ${from} as the pickup and you will see the fare for each car before you book.` },
     { question: `How do I book a drop taxi from ${from} to ${to}?`, answer: `Pick a car above and press Book now, then enter your name, mobile number, pickup date, time and address. We will contact you on your mobile number to confirm the trip.` },
   );
-  return { paragraphs, spots: i.toSpots, faqs };
+  return { paragraphs, sections: deep?.sections ?? [], spots: i.toSpots, faqs };
 }
