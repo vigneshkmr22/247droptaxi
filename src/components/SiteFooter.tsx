@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { OPERATOR_NAME, SITE_NAME, businessAddress, businessMapUrl, supportEmail } from '@/lib/config';
 import { GOOGLE_RATING } from '@/lib/reviews';
@@ -11,7 +12,7 @@ export function SiteFooter({ phone }: { phone: string }) {
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <div className="footer-brand"><img className="brand-logo" src="/logo-emblem.png" alt="" width={48} height={32} decoding="async" loading="lazy" />{SITE_NAME}</div>
+          <div className="footer-brand"><Image className="brand-logo" src="/logo-emblem.png" alt="" width={48} height={32} quality={85} loading="lazy" />{SITE_NAME}</div>
           <p>One way drop taxis and outstation cabs. Pay only for your one way trip, with the full fare shown before you book.</p>
           <ul>
             <li><a href={`tel:${phone}`}>{phone}</a></li>

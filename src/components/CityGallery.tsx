@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { cityGradient, cityIcon } from '@/lib/city-theme';
 import { cityImageUrl, type CityImageInfo } from '@/lib/types';
@@ -52,10 +53,12 @@ export function CityGallery({ images, slug, alt = '', interval = 7500, priority 
         {count ? (
           <>
             {images.map((f, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={f.fileName} className={`gallery-img${i === index ? ' active' : ''}`} src={cityImageUrl(f.fileName)}
-                alt={i === index ? alt : ''} width={1280} height={800}
-                loading={priority && i === 0 ? 'eager' : 'lazy'} fetchPriority={priority && i === 0 ? 'high' : 'low'} decoding="async" />
+              <Image key={f.fileName} className={`gallery-img${i === index ? ' active' : ''}`} src={cityImageUrl(f.fileName)}
+                alt={i === index ? alt : ''} width={priority ? 1280 : 320} height={priority ? 800 : 200}
+                sizes={priority ? '(max-width: 932px) 100vw, 868px' : undefined}
+                quality={priority ? 85 : 75}
+                priority={priority && i === 0} loading={priority && i === 0 ? undefined : 'lazy'}
+                fetchPriority={priority && i === 0 ? 'high' : 'low'} />
             ))}
             {count > 1 && (
               <span className="gallery-dots" aria-hidden="true">

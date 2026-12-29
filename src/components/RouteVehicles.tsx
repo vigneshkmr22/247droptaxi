@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { inr, num } from '@/lib/format';
@@ -22,8 +23,7 @@ export function RouteVehicles({ route: r, gst }: { route: RouteResponse; gst: bo
           <div key={q.vehicleId} className={`vehicle-card${isOpen ? ' open' : ''}`}>
             <div className="vehicle-row">
               {q.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="vehicle-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={220} height={128} loading="lazy" decoding="async" />
+                <Image className="vehicle-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={110} height={64} quality={75} loading="lazy" />
               ) : (
                 <span className="vehicle-photo vehicle-emoji" aria-hidden="true">{q.seats > 4 ? '🚐' : '🚗'}</span>
               )}

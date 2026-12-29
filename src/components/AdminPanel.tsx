@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { adminRequest, ApiFailure } from '@/lib/api-client';
 import { inr } from '@/lib/format';
@@ -564,8 +565,7 @@ export function AdminPanel({ routeCities, packages }: { routeCities: { slug: str
                   <tr key={t.vehicle.id}>
                     <td className="photo-cell">
                       {t.vehicle.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img className="car-thumb" src={vehicleImageUrl(t.vehicle.image)} alt={t.vehicle.name} />
+                        <Image className="car-thumb" src={vehicleImageUrl(t.vehicle.image)} alt={t.vehicle.name} width={96} height={60} quality={75} loading="lazy" />
                       ) : <span className="note">No photo</span>}
                       <label className="btn small secondary file-btn">
                         {t.vehicle.image ? 'Change' : 'Upload'}
@@ -619,8 +619,7 @@ export function AdminPanel({ routeCities, packages }: { routeCities: { slug: str
               <div className="photo-row">
                 {cityEdit.images.map((img) => (
                   <figure className="photo" key={img.id}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={cityImageUrl(img.fileName)} alt={`${cityEdit.name} photo`} />
+                    <Image src={cityImageUrl(img.fileName)} alt={`${cityEdit.name} photo`} width={150} height={100} quality={75} loading="lazy" />
                     {img.credit && <figcaption className="note">{img.credit}</figcaption>}
                     <button className="btn secondary small" type="button" disabled={cityBusy} onClick={() => removeImage(cityEdit, img)}>Remove</button>
                   </figure>

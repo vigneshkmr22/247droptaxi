@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -223,10 +224,12 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
 
   return (
     <>
-      <link rel="preload" as="image" href={HERO_IMAGES[0]} fetchPriority="high" />
       <section className="hero">
         <div className="hero-bg" aria-hidden="true">
-          {HERO_IMAGES.slice(0, heroLoaded).map((src, i) => <div key={src} className={`hero-slide${i === slide ? ' active' : ''}`} style={{ backgroundImage: `url(${src})` }} />)}
+          {HERO_IMAGES.slice(0, heroLoaded).map((src, i) => (
+            <Image key={src} className={`hero-slide${i === slide ? ' active' : ''}`} src={src} alt="" fill sizes="100vw" quality={85}
+              priority={i === 0} loading={i === 0 ? undefined : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'} />
+          ))}
         </div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
@@ -325,8 +328,7 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
                     {isCheapest && <span className="fare-badge">Best price</span>}
                     <div className="fare-top">
                       {q.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img className="fare-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={440} height={240} loading="lazy" decoding="async" />
+                        <Image className="fare-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={220} height={120} quality={75} loading="lazy" />
                       ) : (
                         <div className="fare-car" aria-hidden="true">{q.seats > 4 ? '🚐' : '🚗'}</div>
                       )}
@@ -436,8 +438,7 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
                   <div className="route-tile" key={r.slug}>
                     <span className="route-photo" style={toCity?.images.length ? undefined : { background: routeBg(v.to) }}>
                       {toCity?.images.length ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img className="route-photo-img" src={cityImageUrl(toCity.images[0].fileName)} alt="" width={160} height={160} loading="lazy" decoding="async" />
+                        <Image className="route-photo-img" src={cityImageUrl(toCity.images[0].fileName)} alt="" width={120} height={80} quality={75} loading="lazy" />
                       ) : (
                         <span className="route-emoji" aria-hidden="true">{cityIcon(toCity?.slug ?? v.to)}</span>
                       )}
