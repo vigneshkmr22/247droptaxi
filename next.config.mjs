@@ -9,7 +9,7 @@ const nextConfig = {
     minimumCacheTTL: 2678400, // 31 days: optimized variants are content-addressed by URL+width+quality
     // Trimmed to the slots this site actually has (hero, city hero/card, vehicle, thumbnails)
     // so Vercel generates few transformations per photo.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    deviceSizes: [640, 828, 1080, 1920], // fewer widths = fewer cold optimizer transforms; browser picks next size up, clarity unchanged
     imageSizes: [64, 96, 128, 176, 256, 384],
     // Admin-uploaded photos live on Vercel Blob; bundled photos are local /media files.
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],

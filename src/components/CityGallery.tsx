@@ -57,7 +57,7 @@ export function CityGallery({ images, slug, alt = '', interval = 7500, priority 
                 alt={i === index ? alt : ''} width={priority ? 1280 : 320} height={priority ? 800 : 200}
                 sizes={priority ? '(max-width: 932px) 100vw, 868px' : undefined}
                 quality={priority ? 85 : 75}
-                priority={priority && i === 0} loading={priority && i === 0 ? undefined : 'lazy'}
+                priority={priority && i === 0} loading={priority ? 'eager' : 'lazy'}
                 fetchPriority={priority && i === 0 ? 'high' : 'low'} />
             ))}
             {count > 1 && (

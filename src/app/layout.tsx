@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { TickerBar } from '@/components/TickerBar';
 import { FabStack, SiteFooter } from '@/components/SiteFooter';
 import { ScrollTop } from '@/components/ScrollTop';
+import { ImagePrefetcher } from '@/components/ImagePrefetcher';
 import { getSettings } from '@/lib/settings';
 import { fallbackSupportPhone, fallbackWhatsappNumber, siteUrl } from '@/lib/config';
 
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main>{children}</main>
         <SiteFooter phone={supportPhone} />
         <ScrollTop />
+        <ImagePrefetcher />
         <FabStack phone={supportPhone} whatsapp={whatsappNumber} />
       </body>
     </html>

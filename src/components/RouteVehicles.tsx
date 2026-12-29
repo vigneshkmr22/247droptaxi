@@ -17,13 +17,13 @@ export function RouteVehicles({ route: r, gst }: { route: RouteResponse; gst: bo
   };
   return (
     <div className="vehicle-list">
-      {r.quotes.map((q) => {
+      {r.quotes.map((q, qi) => {
         const isOpen = open.has(q.vehicleId);
         return (
           <div key={q.vehicleId} className={`vehicle-card${isOpen ? ' open' : ''}`}>
             <div className="vehicle-row">
               {q.image ? (
-                <Image className="vehicle-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={110} height={64} quality={75} loading="lazy" />
+                <Image className="vehicle-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={110} height={64} quality={75} loading="eager" fetchPriority={qi === 0 ? 'high' : 'auto'} />
               ) : (
                 <span className="vehicle-photo vehicle-emoji" aria-hidden="true">{q.seats > 4 ? '🚐' : '🚗'}</span>
               )}

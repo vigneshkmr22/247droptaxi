@@ -331,7 +331,7 @@ textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--prima
 .fare-badge { position: absolute; top: 14px; right: 12px; z-index: 1; background: var(--primary); color: #000; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
 .fare-top { background: linear-gradient(180deg, #f8f9fb 0%, #eceef2 100%); padding: 24px 16px 8px; text-align: center; }
 .fare-top::after { content: ''; display: block; width: 62%; height: 10px; margin: 2px auto 0; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2), transparent 70%); }
-.fare-photo { display: block; width: 100%; height: 120px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
+.fare-photo { display: block; width: 100%; height: 120px; object-fit: contain; background: #f3f4f6; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
 .fare-car { font-size: 60px; line-height: 1.5; }
 .fare-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 20px; }
 .fare-name { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-size: 1.1rem; font-weight: 800; }
@@ -401,8 +401,8 @@ textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--prima
 .route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .route-tile { display: flex; flex-wrap: wrap; min-width: 0; gap: 14px; padding: 12px; border-radius: 16px; color: #0b2a4a; background: #fff; border: 1px solid #ece3cf; border-left: 4px solid var(--primary); box-shadow: 0 8px 22px rgba(120, 90, 20, 0.1); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
 .route-tile:hover { transform: translateY(-3px); border-color: rgba(250, 178, 23, 0.7); box-shadow: 0 16px 34px rgba(120, 90, 20, 0.2); }
-.route-photo-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
-.route-photo { flex: 0 0 80px; height: 80px; border-radius: 12px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.route-photo-img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; background: linear-gradient(135deg, #2b3245, #171c28); }
+.route-photo { flex: 0 0 80px; height: 80px; border-radius: 12px; background-color: #232a3a; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
 .route-emoji { font-size: 2.2rem; }
 .route-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
 .route-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -423,7 +423,7 @@ textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--prima
 .vehicle-card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); overflow: hidden; transition: box-shadow 0.2s ease; }
 .vehicle-card:hover, .vehicle-card.open { box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14); }
 .vehicle-row { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
-.vehicle-photo { width: 110px; height: 64px; object-fit: contain; flex: none; }
+.vehicle-photo { width: 110px; height: 64px; object-fit: contain; flex: none; background: #f3f4f6; border-radius: 8px; }
 .vehicle-name { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .vehicle-fare { display: flex; flex-direction: column; align-items: flex-end; }
 .vehicle-fare small { font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }

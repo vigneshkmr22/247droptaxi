@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -39,15 +39,30 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
   const today = useMemo(() => localDate(), []);
 
   const [slide, setSlide] = useState(0);
-  const [heroLoaded, setHeroLoaded] = useState(1); // slides 2-3 download only when rotation reaches them
   useEffect(() => {
-    const t = setInterval(() => setSlide((i) => {
-      const next = (i + 1) % HERO_IMAGES.length;
-      setHeroLoaded((n) => Math.max(n, next + 1));
-      return next;
-    }), HERO_SECONDS * 1000);
+    // All hero slides are in the DOM from the start (first: priority, rest: lazy/low).
+    // ImagePrefetcher downloads slides 2-3 in idle time, well before the 7s rotation.
+    const t = setInterval(() => setSlide((i) => (i + 1) % HERO_IMAGES.length), HERO_SECONDS * 1000);
     return () => clearInterval(t);
   }, []);
+
+  // Fare-card vehicle photos only enter the DOM after a search, so warm them in idle
+  // time too: by the time results show, the pictures are already in the browser cache.
+  useEffect(() => {
+    const images = (tariff?.vehicles ?? []).map((v) => v.image).filter((image): image is string => !!image);
+    if (!images.length) return;
+    const timer = setTimeout(() => {
+      for (const image of images) {
+        const { props } = getImageProps({ src: vehicleImageUrl(image), alt: '', width: 220, height: 120, quality: 75 });
+        const img = new window.Image();
+        img.decoding = 'async';
+        (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'low';
+        if (props.srcSet) img.srcset = props.srcSet;
+        img.src = props.src;
+      }
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [tariff]);
 
   const [trip, setTripState] = useState<TripTab>('drop');
   const [placesDown, setPlacesDown] = useState(false);
@@ -226,7 +241,7 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
     <>
       <section className="hero">
         <div className="hero-bg" aria-hidden="true">
-          {HERO_IMAGES.slice(0, heroLoaded).map((src, i) => (
+          {HERO_IMAGES.map((src, i) => (
             <Image key={src} className={`hero-slide${i === slide ? ' active' : ''}`} src={src} alt="" fill sizes="100vw" quality={85}
               priority={i === 0} loading={i === 0 ? undefined : 'lazy'} fetchPriority={i === 0 ? 'high' : 'low'} />
           ))}
@@ -328,7 +343,7 @@ export function HomeClient({ cities, routes, tariff, packages, placesConfigured 
                     {isCheapest && <span className="fare-badge">Best price</span>}
                     <div className="fare-top">
                       {q.image ? (
-                        <Image className="fare-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={220} height={120} quality={75} loading="lazy" />
+                        <Image className="fare-photo" src={vehicleImageUrl(q.image)} alt={q.vehicle} width={220} height={120} quality={75} loading="eager" />
                       ) : (
                         <div className="fare-car" aria-hidden="true">{q.seats > 4 ? '🚐' : '🚗'}</div>
                       )}
