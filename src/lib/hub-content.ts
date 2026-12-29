@@ -1,4 +1,4 @@
-// Hand-written extra content for the busiest hub city pages (Chennai, Bangalore, Pondicherry).
+// Hand-written extra content for the busiest hub city pages (Chennai, Bangalore, Pondicherry, Cuddalore, Neyveli).
 // Other city pages keep the standard template. Pickup points are the well-known airport,
 // railway station and bus stand locations travellers actually ask for; fares and route links
 // still come from the catalogue, never from this file.
@@ -102,6 +102,68 @@ export const HUB_CONTENT: Record<string, HubContent> = {
       {
         question: 'Do you pick up from hotels in White Town and from Auroville?',
         answer: 'Yes, pickup is door-to-door from hotels and guest houses in White Town and the French Quarter, and from Auroville. Share the exact address and pickup time when you book.',
+      },
+    ],
+  },
+  cuddalore: {
+    intro: [
+      'Cuddalore is a coastal district headquarters south of Pondicherry, and a one way drop taxi from here is most often booked for Chennai — for hospital visits, airport and railway connections, work and family trips — as well as for the short run to Pondicherry and longer trips to Bangalore. Paying only for the outward leg suits people who plan to return by train or bus, or stay on in Chennai.',
+      'Pickups in Cuddalore are door-to-door from homes and hotels across town, including the Thirupathiripuliyur and Manjakuppam sides, and from the bus stand and railway stations. Tell us your exact pickup address when you book; if you are arriving by train or bus, share the details so we can time the car to you.',
+    ],
+    pickupPoints: [
+      { name: 'Cuddalore bus stand', note: 'Useful if you are arriving by bus and continuing to Chennai, Pondicherry or Bangalore by cab.' },
+      { name: 'Thirupathiripuliyur and Cuddalore Port railway stations', note: 'Share your train number and arrival time; pickup is from the station entrance side we confirm on call.' },
+      { name: 'Homes and hotels across Cuddalore', note: 'Door pickup from Thirupathiripuliyur, Manjakuppam, Semmandalam and other parts of town — share the exact address.' },
+      { name: 'Silver Beach and Devanampattinam side', note: 'Pickup from stays near the beach; give the hotel name and checkout time.' },
+    ],
+    tips: [
+      'For Chennai, the coastal road via Pondicherry and Marakkanam and the inland route via Tindivanam are both used; the driver will take the road that suits traffic, or tell us if you prefer the coast.',
+      'If you are connecting to a flight or train in Chennai, start with buffer — the last stretch into the city is the slowest part of the trip.',
+      'Pondicherry is a short drive north of Cuddalore, so a drop taxi is a comfortable alternative to changing buses with luggage.',
+    ],
+    faqs: [
+      {
+        question: 'Can I book a one way taxi from Cuddalore to Chennai airport?',
+        answer: 'Yes. Cuddalore to Chennai, including Chennai airport and the city railway stations, is one of our regular bookings from Cuddalore. Tell us your flight or train time and we will suggest a pickup time with buffer for traffic entering Chennai.',
+      },
+      {
+        question: 'Which are the most booked one way routes from Cuddalore?',
+        answer: 'Cuddalore to Chennai, Cuddalore to Pondicherry and Cuddalore to Bangalore are booked most often. The fare for every car type is shown on each route page before you book.',
+      },
+      {
+        question: 'Do you pick up from Cuddalore bus stand and railway station?',
+        answer: 'Yes, we pick up from the bus stand and from Thirupathiripuliyur and Cuddalore Port stations, as well as door-to-door from homes and hotels. Share your arrival details so the car is timed to you.',
+      },
+    ],
+  },
+  neyveli: {
+    intro: [
+      'Neyveli is the planned township built around the NLC lignite mines and power plants in Cuddalore district. A one way drop taxi from Neyveli is most often booked for Chennai — for hospital visits, airport and railway connections and family trips — and also for Pondicherry, Chidambaram side visits and longer trips to Bangalore. You pay only for the outward leg, which suits residents returning by train or bus.',
+      'Pickups in Neyveli are door-to-door from homes across the township blocks and from Mandarakuppam, as well as from the bus stand. Because the township is spread out, share your exact block and address when you book so the driver reaches the right door without delay.',
+    ],
+    pickupPoints: [
+      { name: 'Neyveli township blocks and Mandarakuppam', note: 'Door pickup from homes across the township; share your block number and exact address.' },
+      { name: 'Neyveli bus stand', note: 'Useful if you are arriving by bus and continuing to Chennai or Pondicherry by cab.' },
+      { name: 'NLC and township offices/institutions', note: 'Pickup from offices and institutions in the township; share the gate or landmark we should wait at.' },
+      { name: 'Vadalur side', note: 'Pickup from Vadalur and nearby areas on the way out of Neyveli; give the exact location when you book.' },
+    ],
+    tips: [
+      'For Chennai, the usual road runs via Villupuram and Tindivanam; start with buffer if you have a flight or train to catch, as entering Chennai is the slowest stretch.',
+      'Pondicherry trips from Neyveli pass through the Cuddalore side; a morning start makes it an easy day trip or weekend drop.',
+      'Share your township block and a nearby landmark — Neyveli addresses can be hard to find from the block number alone.',
+    ],
+    faqs: [
+      {
+        question: 'Can I book a one way taxi from Neyveli to Chennai airport?',
+        answer: 'Yes. Neyveli to Chennai, including Chennai airport and the city railway stations, is one of our regular bookings from Neyveli. Tell us your flight or train time and we will suggest a pickup time with buffer for traffic entering Chennai.',
+      },
+      {
+        question: 'Which are the most booked one way routes from Neyveli?',
+        answer: 'Neyveli to Chennai, Neyveli to Pondicherry and Neyveli to Bangalore are booked most often. The fare for every car type is shown on each route page before you book.',
+      },
+      {
+        question: 'Do you pick up from homes in the Neyveli township?',
+        answer: 'Yes, pickup is door-to-door from homes across the township blocks and Mandarakuppam. Share your block, exact address and a nearby landmark when you book.',
       },
     ],
   },

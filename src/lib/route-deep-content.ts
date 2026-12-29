@@ -328,6 +328,142 @@ export const DEEP: Record<string, DeepContent> = {
       },
     ],
   },
+  [key('chennai', 'cuddalore')]: {
+    intro: [
+      'The {from} to {to} trip links Chennai with the Cuddalore coast, and it is booked for hospital visits, airport and railway connections, work, college and family trips in both directions. Because many travellers stay on at the other end or return by train or bus, a one way drop taxi — paying only for the direction you travel — usually works out better than hiring a car for the round trip.',
+      'There are two broad ways to drive it: the coastal side via Pondicherry and Marakkanam, which is scenic and passes beach towns, and the inland highway via Tindivanam, which is often the steadier drive. Tell us your preference when you book; if you have none, the driver will take the road that suits the traffic on the day.',
+    ],
+    timing:
+      'An early morning start from {from} usually gives the smoothest run. If you are connecting to a flight or train in Chennai, add buffer for the slow final stretch into the city, and on long weekends expect heavier traffic on the coastal road towards Pondicherry.',
+    pickupA:
+      'In Chennai, common pickups and drops are Chennai International Airport, Chennai Central and Egmore stations, and homes, hospitals and hotels across the city, including the southern neighbourhoods that are already on the way out. Share your flight or train details so the car is timed to your arrival.',
+    pickupB:
+      'In Cuddalore, common pickups are homes and hotels in Thirupathiripuliyur and Manjakuppam, the bus stand, and Thirupathiripuliyur and Cuddalore Port railway stations. Stays near Silver Beach and Devanampattinam are also regular pickup points; give the exact address when you book.',
+    breaks:
+      'Pondicherry, on the coastal road, is the natural break for coffee or a meal, and Tindivanam serves the same purpose on the inland route. At the Cuddalore end, Silver Beach and the Thirupathiripuliyur temple are the places most visitors head to first.',
+    season:
+      'October to February is the pleasant season on this coast. The north-east monsoon can bring heavy rain spells between October and December, when coastal stretches need slower, careful driving. Summer afternoons are hot and humid, so a morning or evening drive is more comfortable.',
+    faqs: [
+      {
+        question: 'Which road is better from {from} to {to}, coastal or inland?',
+        answer: 'The coastal road via Pondicherry is scenic and suits a relaxed drive, while the inland route via Tindivanam is often steadier when coastal traffic is heavy. Tell us your preference while booking, or the driver will choose based on traffic.',
+      },
+      {
+        question: 'Can the taxi drop me at Chennai airport or station on the {from} to {to} trip?',
+        answer: 'Yes, Chennai airport, Chennai Central and Egmore are common drop and pickup points on this route. Share your flight or train time so we can plan the start with enough buffer.',
+      },
+      {
+        question: 'Can I stop in Pondicherry on the way from {from} to {to}?',
+        answer: 'Pondicherry is on the coastal route, so a stop there can be planned. Mention it in the booking notes so timing can be planned, and any extra waiting or detour is confirmed with the office before the trip.',
+      },
+      {
+        question: 'Is a one way taxi from {from} to {to} cheaper than a round trip car?',
+        answer: 'Usually yes, because you pay only for the direction you travel and not for the car returning empty. The exact fare for each car type is shown on this page before you book.',
+      },
+    ],
+  },
+  [key('chennai', 'neyveli')]: {
+    intro: [
+      'The {from} to {to} trip connects Chennai with the Neyveli township in Cuddalore district, and it is booked for hospital visits, airport and railway connections, work at the township and family trips in both directions. Residents often travel one way by cab and return by train or bus, which is exactly what a drop taxi is for — you pay only for the leg you travel.',
+      'The usual road runs inland via Villupuram and Tindivanam, joining the highway into Chennai. It is a straightforward highway drive for most of the way, with the slowest part usually being the entry into Chennai itself, so the start time matters more than the route.',
+    ],
+    timing:
+      'An early morning start from {from} usually gives the smoothest run and avoids the worst of the Chennai entry traffic. If you have a flight or train to catch in Chennai, add buffer; on long weekends, expect heavier traffic on the highway stretches shared with Pondicherry-bound traffic.',
+    pickupA:
+      'In Chennai, common pickups and drops are Chennai International Airport, Chennai Central and Egmore stations, and homes, hospitals and hotels across the city. Share your flight or train details so the car is timed to your arrival.',
+    pickupB:
+      'In Neyveli, pickups are door-to-door from homes across the township blocks and Mandarakuppam, from the bus stand, and from township offices and institutions. Share your block number, exact address and a nearby landmark, as township addresses can be hard to find from the block alone.',
+    breaks:
+      'Villupuram and Tindivanam are the usual refreshment stops on this route. Near Neyveli, Vadalur is on the way in, and Chidambaram is a short detour for those combining the trip with a temple visit — mention any planned stop while booking.',
+    season:
+      'October to February is the most comfortable season for this drive. The north-east monsoon can bring heavy rain between October and December, and summer afternoons are hot, so a morning or evening start is more pleasant.',
+    faqs: [
+      {
+        question: 'Can the taxi drop me at Chennai airport or station on the {from} to {to} trip?',
+        answer: 'Yes, Chennai airport, Chennai Central and Egmore are common drop and pickup points on this route. Share your flight or train time so we can plan the start with enough buffer for entering Chennai.',
+      },
+      {
+        question: 'Do you pick up from homes in the Neyveli township?',
+        answer: 'Yes, pickup is door-to-door from homes across the township blocks and Mandarakuppam. Share your block, exact address and a nearby landmark when you book.',
+      },
+      {
+        question: 'Can I stop at Chidambaram or Vadalur on the way from {from} to {to}?',
+        answer: 'Vadalur is on the way into Neyveli and Chidambaram is a short detour, so a temple stop can be planned. Mention it in the booking notes, and any extra waiting or detour is confirmed with the office before the trip.',
+      },
+      {
+        question: 'Is a one way taxi from {from} to {to} cheaper than a round trip car?',
+        answer: 'Usually yes, because you pay only for the direction you travel and not for the car returning empty. The exact fare for each car type is shown on this page before you book.',
+      },
+    ],
+  },
+  [key('cuddalore', 'pondicherry')]: {
+    intro: [
+      'The {from} to {to} trip is a short coastal drive between neighbouring towns, booked for weekend stays, hospital and college visits, and onward connections — many travellers reach one town by bus or train and take a cab for the final leg to the other. With luggage or family along, a door-to-door drop taxi is far easier than changing buses.',
+      'The road follows the coast through the outskirts of both towns, so the drive is simple; traffic at either end decides the time more than the distance does. A one way booking suits people staying on in Pondicherry or returning later by bus or train.',
+    ],
+    timing:
+      'This is an easy drive at most hours. Weekend mornings towards Pondicherry and Sunday evenings back towards Cuddalore are the busiest, so start a little earlier then, especially if you have a train or bus to connect to at the other end.',
+    pickupA:
+      'In Cuddalore, common pickups are homes and hotels in Thirupathiripuliyur and Manjakuppam, the bus stand, the railway stations, and stays near Silver Beach. Give the exact address when you book.',
+    pickupB:
+      'In Pondicherry, common pickups are White Town and the French Quarter, the Rock Beach area, the main bus stand and railway station, and Auroville and the ECR resorts. If your stay is outside town, share the exact location so the fare is confirmed for that point.',
+    breaks:
+      'The drive is short enough that most people go straight through. At the Pondicherry end, the Promenade, French Quarter and Auroville are the usual first stops; at the Cuddalore end, Silver Beach is popular in the evenings.',
+    season:
+      'October to February is the pleasant season on this coast. The north-east monsoon can bring heavy rain between October and December, and summer is hot and humid, so morning and evening drives are more comfortable.',
+    faqs: [
+      {
+        question: 'Can I book a one way taxi from {from} to {to} for a weekend stay?',
+        answer: 'Yes, this is a common weekend booking. We pick up door-to-door from your home or hotel and drop you at your stay, and you pay only for the one way trip.',
+      },
+      {
+        question: 'Do you drop at Auroville and White Town hotels on the {from} to {to} trip?',
+        answer: 'Yes, White Town hotels, Auroville and the ECR resorts are common drop points. Share the exact address or location pin while booking so the fare is confirmed for your drop.',
+      },
+      {
+        question: 'Are permit charges applicable on the {from} to {to} trip?',
+        answer: 'The route enters the Puducherry Union Territory, so permit fees can apply. Toll and permit charges are extra and paid as per actuals; the fare shown covers the car and driver batta.',
+      },
+      {
+        question: 'Can the taxi pick me up from the bus stand or railway station?',
+        answer: 'Yes, we pick up from the bus stands and railway stations in both Cuddalore and Pondicherry. Share your arrival details so the car is timed to you.',
+      },
+    ],
+  },
+  [key('neyveli', 'pondicherry')]: {
+    intro: [
+      'The {from} to {to} trip takes Neyveli residents to the coast for weekend stays in Pondicherry, and brings visitors back to the township after a break by the sea. It is also booked for hospital, college and family visits. A one way drop taxi suits the pattern well: travel by cab one way, and return by bus or train when it suits you.',
+      'The usual road runs via Vadalur and the Cuddalore side before joining the coastal road into Pondicherry. It is a mix of state highway and town stretches, so a relaxed start and daylight driving make for the most comfortable trip.',
+    ],
+    timing:
+      'A morning start from {from} gets you to Pondicherry with the day ahead of you and avoids the busiest weekend traffic. Sunday evenings back from Pondicherry are slow on the coastal stretches, so add buffer if you have a connection to catch.',
+    pickupA:
+      'In Neyveli, pickups are door-to-door from homes across the township blocks and Mandarakuppam, and from the bus stand. Share your block number, exact address and a nearby landmark when you book.',
+    pickupB:
+      'In Pondicherry, common pickups are White Town and the French Quarter, the Rock Beach area, the main bus stand and railway station, and Auroville and the ECR resorts. If your stay is outside town, share the exact location so the fare is confirmed for that point.',
+    breaks:
+      'Cuddalore, on the way, is the natural break for coffee or a meal, and Silver Beach is a short detour. At the Pondicherry end, the Promenade, French Quarter cafes and Auroville are where most visitors spend their time.',
+    season:
+      'October to February is the pleasant season in Pondicherry. The north-east monsoon can bring heavy coastal rain between October and December, and summer is hot and humid, so morning and evening drives are more comfortable. Long weekends fill the town, so book the taxi and stay ahead.',
+    faqs: [
+      {
+        question: 'Can I book a one way taxi from {from} to {to} for a weekend trip?',
+        answer: 'Yes, Neyveli to Pondicherry is a regular weekend booking. We pick up door-to-door from the township and drop you at your hotel or stay, and you pay only for the one way trip.',
+      },
+      {
+        question: 'Do you drop at Auroville and White Town hotels on the {from} to {to} trip?',
+        answer: 'Yes, White Town hotels, Auroville and the ECR resorts are common drop points. Share the exact address or location pin while booking so the fare is confirmed for your drop.',
+      },
+      {
+        question: 'Are permit charges applicable on the {from} to {to} trip?',
+        answer: 'The route enters the Puducherry Union Territory, so permit fees can apply. Toll and permit charges are extra and paid as per actuals; the fare shown covers the car and driver batta.',
+      },
+      {
+        question: 'Can I stop in Cuddalore on the way from {from} to {to}?',
+        answer: 'Cuddalore is on the usual route, so a stop there can be planned. Mention it in the booking notes so timing can be planned, and any extra waiting or detour is confirmed with the office before the trip.',
+      },
+    ],
+  },
 };
 
 /** Deep sections + extra FAQs for a pair, direction-filled, or null when the pair has none. */
