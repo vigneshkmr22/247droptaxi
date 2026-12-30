@@ -431,4 +431,202 @@ export const HUB_CONTENT: Record<string, HubContent> = {
       { question: 'Do you pick up from hotels near the Kanniyakumari seashore?', answer: 'Yes, pickup is door-to-door from hotels, lodges and homes across Kanniyakumari. Share the exact property name and address when you book.' },
     ],
   },
+  erode: {
+    intro: [
+      'Erode is a textile and turmeric trading centre on the Cauvery, between Salem and Coimbatore. A one way drop taxi from Erode is most often booked to Coimbatore for flights, to Bangalore, and to Chennai. You pay only for the direction you travel, which suits business trips where you return by train.',
+      'Pickups are door-to-door from homes, hotels, hospitals and textile businesses across Erode. The city is also a pickup point for travellers from Bhavani, Gobichettipalayam and Perundurai side heading to Coimbatore airport.',
+    ],
+    pickupPoints: [
+      { name: 'Erode Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Erode central bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Textile markets and business areas', note: 'Pickup from shops, godowns and offices; share the exact address and a landmark.' },
+      { name: 'Hospitals and homes across Erode', note: 'Door pickup anywhere in the city, including Perundurai Road side.' },
+    ],
+    tips: [
+      'Coimbatore airport is the closest airport; start with buffer for flight timings.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+      'Market days make central Erode traffic slow; early starts help for long trips.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Erode to Coimbatore airport?', answer: 'Yes. Erode to Coimbatore, including the airport and Junction station, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Erode?', answer: 'Erode to Coimbatore, Erode to Bangalore and Erode to Chennai are booked most often. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from Erode Junction station?', answer: 'Yes, we pick up from the Junction, bus stand and door-to-door from homes and businesses. Share your arrival details when you book.' },
+    ],
+  },
+  tiruppur: {
+    intro: [
+      'Tiruppur is India\'s knitwear capital, and much of its one way taxi demand is business travel: buyers, exporters and staff moving between Tiruppur, Coimbatore airport, Bangalore and Chennai. You pay only for the outward leg, which suits trips where you fly or take the train back.',
+      'Pickups are door-to-door from factories, offices, hotels and homes across Tiruppur. Early-morning airport drops to Coimbatore are a regular booking; share your flight time and we will plan the start accordingly.',
+    ],
+    pickupPoints: [
+      { name: 'Tiruppur railway station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Factories and export offices', note: 'Pickup from industrial areas across Tiruppur; share the unit name, address and gate landmark.' },
+      { name: 'Tiruppur bus stands', note: 'Pickup from the old and new bus stands for travellers connecting by cab.' },
+      { name: 'Hotels and homes across Tiruppur', note: 'Door pickup anywhere in the city, including Avinashi Road side.' },
+    ],
+    tips: [
+      'Coimbatore airport is the closest airport; early starts beat Avinashi Road traffic.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+      'For buyer visits with multiple factory stops, share the plan in advance so timing is confirmed.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Tiruppur to Coimbatore airport?', answer: 'Yes, Tiruppur to Coimbatore airport is one of our most regular business bookings. Share your flight time and we will suggest a pickup time with buffer.' },
+      { question: 'Which are the most booked one way routes from Tiruppur?', answer: 'Tiruppur to Coimbatore, Tiruppur to Bangalore and Tiruppur to Chennai are booked most often. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from factories in Tiruppur?', answer: 'Yes, pickup is door-to-door from factories, offices, hotels and homes. Share the exact address and a gate landmark when you book.' },
+    ],
+  },
+  kanchipuram: {
+    intro: [
+      'Kanchipuram is the temple and silk saree city, a short drive from Chennai. A one way drop taxi from Kanchipuram is most often booked to Chennai for flights and trains, to Bangalore, and to Vellore and Tirupati side for temple trips. You pay only for the direction you travel.',
+      'Pickups are door-to-door from homes, hotels, silk shops and temples across Kanchipuram. Wedding-season saree shopping trips from Chennai often end with a one way drop back with the family and purchases.',
+    ],
+    pickupPoints: [
+      { name: 'Kanchipuram railway station', note: 'Share your train details and we will time the pickup to your arrival.' },
+      { name: 'Kanchipuram bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Silk shops and temple areas', note: 'Pickup from shops and temples in the town centre; share the exact shop name and street.' },
+      { name: 'Homes and hotels across Kanchipuram', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Chennai airport drops need buffer for traffic entering the city, especially in the evening.',
+      'Festival and wedding-season days make temple-area roads slow; start earlier on those days.',
+      'Bangalore and Tirupati trips cross state borders, so permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Kanchipuram to Chennai airport?', answer: 'Yes. Kanchipuram to Chennai, including the airport and railway stations, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Kanchipuram?', answer: 'Kanchipuram to Chennai is booked most often, along with Bangalore and temple-side trips. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from silk shops in Kanchipuram?', answer: 'Yes, pickup is door-to-door from shops, temples, hotels and homes. Share the exact shop name and street when you book.' },
+    ],
+  },
+  dindigul: {
+    intro: [
+      'Dindigul sits at the junction of the highways to Madurai, Trichy, Coimbatore and the Kodaikanal hills. A one way drop taxi from Dindigul is most often booked to Madurai for flights, up to Kodaikanal for weekends, and to Chennai and Bangalore for longer trips. You pay only for the outward leg.',
+      'Pickups are door-to-door from homes, hotels and hospitals across Dindigul. The city is also an arrival point for travellers heading to Kodaikanal, Palani and the towns around the hills.',
+    ],
+    pickupPoints: [
+      { name: 'Dindigul Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Dindigul bus stand', note: 'Useful if you are arriving by bus and continuing to Kodaikanal or Madurai by cab.' },
+      { name: 'Hospitals and hotels in the city', note: 'Door pickup from hospitals and hotels across Dindigul.' },
+      { name: 'Homes across Dindigul', note: 'Door pickup anywhere in the city; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Kodaikanal is a hill climb from Dindigul side; morning starts avoid the slowest ghat traffic.',
+      'Madurai airport is the closest airport; start with buffer for flight timings.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Dindigul to Kodaikanal?', answer: 'Yes. Dindigul to Kodaikanal is a regular hill booking. Share your hotel details in Kodaikanal and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Dindigul?', answer: 'Dindigul to Madurai and Dindigul to Kodaikanal are booked most often, along with Chennai trips. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from Dindigul Junction station?', answer: 'Yes, we pick up from the Junction, bus stand and door-to-door from homes and hotels. Share your arrival details when you book.' },
+    ],
+  },
+  pollachi: {
+    intro: [
+      'Pollachi, at the foot of the Anamalai hills, is the gateway to Valparai and the Top Slip forests. A one way drop taxi from Pollachi is most often booked to Coimbatore for flights and trains, up to Valparai for weekends, and to Palani and Udumalpet side. You pay only for the direction you travel.',
+      'Pickups are door-to-door from homes, hotels, farms and resorts across Pollachi. Visitors arriving at Coimbatore and heading to Valparai often book the return drop from Pollachi side after their stay.',
+    ],
+    pickupPoints: [
+      { name: 'Pollachi railway station', note: 'Share your train details and we will time the pickup to your arrival.' },
+      { name: 'Pollachi bus stand', note: 'Useful if you are arriving by bus and continuing to Valparai or Coimbatore by cab.' },
+      { name: 'Hotels, farms and resorts', note: 'Door pickup from stays around Pollachi; share the exact property name and location.' },
+      { name: 'Homes across Pollachi', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Valparai is a hairpin hill climb; morning starts are best and the drive takes longer than the distance suggests.',
+      'Coimbatore airport is the closest airport; start with buffer for flight timings.',
+      'Forest check-post timings can affect hill routes; we will advise the start time when you book.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Pollachi to Coimbatore airport?', answer: 'Yes. Pollachi to Coimbatore, including the airport and Junction station, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Do you do Pollachi to Valparai one way drops?', answer: 'Yes, Valparai drops and pickups are regular hill bookings from Pollachi. Share your resort details and travel date so timing is planned around the ghat road.' },
+      { question: 'Do you pick up from resorts around Pollachi?', answer: 'Yes, pickup is door-to-door from hotels, farms, resorts and homes. Share the exact property name and location when you book.' },
+    ],
+  },
+  mahabalipuram: {
+    intro: [
+      'Mahabalipuram (Mamallapuram), on the East Coast Road, is known for the Shore Temple and its rock carvings. A one way drop taxi from Mahabalipuram is most often booked to Chennai airport and city, and down the coast to Pondicherry. You pay only for the outward leg, which suits visitors continuing their trip from Chennai or Pondicherry.',
+      'Pickups are door-to-door from beach resorts, hotels and homes across Mahabalipuram and the ECR stretch. Many guests check out after breakfast and head straight to Chennai airport; share your flight time and the car will be ready at your resort.',
+    ],
+    pickupPoints: [
+      { name: 'Beach resorts and hotels on ECR', note: 'Door pickup from your resort; share the exact property name and location.' },
+      { name: 'Mahabalipuram town and bus stand', note: 'Pickup near the Shore Temple area, town centre and bus stand.' },
+      { name: 'Homes and stays in Mahabalipuram', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+      { name: 'ECR properties towards Pondicherry', note: 'Pickup from resorts and homes along the coast road; give the exact location when you book.' },
+    ],
+    tips: [
+      'For Chennai airport, ECR traffic on weekends and holidays is slow; start with generous buffer.',
+      'Pondicherry via ECR is the scenic coastal drive; tell us if you prefer it over the inland road.',
+      'Sunrise visits to the Shore Temple followed by a morning checkout drop are common; book the car the previous evening.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Mahabalipuram to Chennai airport?', answer: 'Yes, resort pickup to Chennai airport is one of our most regular Mahabalipuram bookings. Share your flight time and we will suggest a pickup time with buffer for ECR traffic.' },
+      { question: 'Which are the most booked one way routes from Mahabalipuram?', answer: 'Mahabalipuram to Chennai and Mahabalipuram to Pondicherry are booked most often. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from beach resorts in Mahabalipuram?', answer: 'Yes, pickup is door-to-door from resorts, hotels and homes in Mahabalipuram and along the ECR. Share the exact property name when you book.' },
+    ],
+  },
+  yercaud: {
+    intro: [
+      'Yercaud is the Shevaroy hills station above Salem, popular for weekend stays among coffee estates. A one way drop taxi from Yercaud is most often booked down to Salem for trains, and onward to Bangalore and Chennai. You pay only for the outward leg, which suits visitors returning by another route.',
+      'Pickups are door-to-door from hotels, resorts, cottages and homes across Yercaud. Hill roads are slower than highway driving, so pickup times are planned around your train or flight with proper buffer.',
+    ],
+    pickupPoints: [
+      { name: 'Hotels, resorts and cottages in Yercaud', note: 'Door pickup from your stay; share the exact property name and location pin if possible.' },
+      { name: 'Yercaud bus stand and lake area', note: 'Pickup near the bus stand and lake side of town.' },
+      { name: 'Coffee estate stays', note: 'Pickup from estate properties around Yercaud; share the exact location when you book.' },
+      { name: 'Homes across Yercaud', note: 'Door pickup anywhere in town; share a nearby landmark as hill addresses can be hard to find.' },
+    ],
+    tips: [
+      'The descent to Salem is a hairpin ghat road; morning departures avoid the slowest weekend traffic.',
+      'For Bangalore flights, start early: hill descent plus Hosur-side traffic both need buffer.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Yercaud to Salem station?', answer: 'Yes. Yercaud to Salem, including Salem Junction station, is a regular booking. Share your train time and we will suggest a pickup time with buffer for the ghat road.' },
+      { question: 'Which are the most booked one way routes from Yercaud?', answer: 'Yercaud to Salem and Yercaud to Bangalore are booked most often. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from resorts in Yercaud?', answer: 'Yes, pickup is door-to-door from hotels, resorts, cottages and estate stays. Share the exact property name and location when you book.' },
+    ],
+  },
+  karaikudi: {
+    intro: [
+      'Karaikudi is the heart of Chettinad, known for its heritage mansions and cuisine. A one way drop taxi from Karaikudi is most often booked to Madurai for flights, to Trichy, and to Chennai for longer family trips. You pay only for the direction you travel.',
+      'Pickups are door-to-door from heritage hotels, homes and hospitals across Karaikudi and the Chettinad villages nearby. Visitors touring the mansions often finish in Karaikudi and drop one way to Madurai or Trichy airport.',
+    ],
+    pickupPoints: [
+      { name: 'Karaikudi railway station', note: 'Share your train details and we will time the pickup to your arrival.' },
+      { name: 'Heritage hotels and mansions', note: 'Door pickup from heritage stays in Karaikudi and nearby Chettinad villages; share the exact property name.' },
+      { name: 'Karaikudi bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Homes across Karaikudi', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Madurai airport is the closest airport; start with buffer for flight timings.',
+      'Chettinad village roads are narrow; share a location pin for mansion and village pickups.',
+      'Festival and wedding season in Chettinad brings extra traffic; book early on those dates.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Karaikudi to Madurai airport?', answer: 'Yes. Karaikudi to Madurai, including the airport and Junction station, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Karaikudi?', answer: 'Karaikudi to Madurai and Karaikudi to Trichy side are booked most often, along with Chennai trips. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from heritage hotels in Chettinad?', answer: 'Yes, pickup is door-to-door from heritage hotels, mansions and homes in Karaikudi and nearby villages. Share the exact property name and location when you book.' },
+    ],
+  },
+  tenkasi: {
+    intro: [
+      'Tenkasi, at the foot of the Western Ghats, is known for the Kasi Viswanathar temple and the Courtallam waterfalls nearby. A one way drop taxi from Tenkasi is most often booked to Tirunelveli, to Madurai for flights, and to Trivandrum side across the ghats. You pay only for the outward leg.',
+      'Pickups are door-to-door from homes, hotels and lodges across Tenkasi and Courtallam. Courtallam season visitors often finish their trip here and drop one way to Tirunelveli station or Madurai airport.',
+    ],
+    pickupPoints: [
+      { name: 'Tenkasi railway station', note: 'Share your train details and we will time the pickup to your arrival.' },
+      { name: 'Hotels and lodges in Tenkasi and Courtallam', note: 'Door pickup from stays in both towns; share the exact property name and street.' },
+      { name: 'Tenkasi bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Homes across Tenkasi', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Courtallam season (roughly June to September) brings heavy visitor traffic; start early on weekends.',
+      'Madurai airport is the closest airport; start with buffer for flight timings.',
+      'Trivandrum trips cross into Kerala, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Tenkasi to Madurai airport?', answer: 'Yes. Tenkasi to Madurai, including the airport and Junction station, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Tenkasi?', answer: 'Tenkasi to Tirunelveli and Tenkasi to Madurai are booked most often. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from Courtallam hotels?', answer: 'Yes, pickup is door-to-door from hotels and lodges in Courtallam and Tenkasi. Share the exact property name when you book.' },
+    ],
+  },
 };
