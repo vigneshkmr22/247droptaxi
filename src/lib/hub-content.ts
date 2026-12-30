@@ -299,4 +299,136 @@ export const HUB_CONTENT: Record<string, HubContent> = {
       { question: 'Do you pick up from hotels and resorts in Ooty?', answer: 'Yes, pickup is door-to-door from hotels, resorts, cottages and homes in Ooty and Coonoor side. Share the property name and a location pin when you book.' },
     ],
   },
+  thanjavur: {
+    intro: [
+      'Thanjavur is the cultural heart of the Cauvery delta, known for the Brihadeeswarar Temple and its Chola heritage. A one way drop taxi from Thanjavur is most often booked to Chennai, to Trichy airport and station, and to Kumbakonam and other temple towns nearby. You pay only for the direction you travel.',
+      'Pickups are door-to-door from homes, hotels and hospitals across Thanjavur. Many visitors arrive by train and continue by cab to Kumbakonam, Swamimalai or their home town in the delta; share your arrival details and the car will be timed to you.',
+    ],
+    pickupPoints: [
+      { name: 'Thanjavur Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Thanjavur new and old bus stands', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Hotels near the Big Temple and palace area', note: 'Door pickup from hotels and lodges in the temple and town centre area.' },
+      { name: 'Hospitals and homes across Thanjavur', note: 'Door pickup anywhere in the city; share the exact address and a landmark.' },
+    ],
+    tips: [
+      'Trichy airport is the closest airport; morning starts suit most flight timings from there.',
+      'Temple festival days make town traffic slow; start earlier if you have a train or flight to catch.',
+      'For Chennai, start with buffer as entering the city is the slowest stretch of the drive.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Thanjavur to Trichy airport?', answer: 'Yes. Thanjavur to Trichy, including the airport and Junction station, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Thanjavur?', answer: 'Thanjavur to Chennai and Thanjavur to Trichy side are booked most often, along with Kumbakonam temple trips. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from Thanjavur Junction station?', answer: 'Yes, we pick up from the station, bus stands and door-to-door from homes and hotels. Share your arrival details when you book.' },
+    ],
+  },
+  kumbakonam: {
+    intro: [
+      'Kumbakonam is one of Tamil Nadu\'s great temple towns, surrounded by the Navagraha temples and the Cauvery delta villages. A one way drop taxi from Kumbakonam is most often booked to Chennai, to Trichy airport, and between the temple towns of the delta. You pay only for the outward leg.',
+      'Pickups are door-to-door from homes, hotels and lodges across Kumbakonam. Pilgrims often arrive by train and continue by cab to Swamimalai, Thirunageswaram, Mayiladuthurai side or their home town; share your arrival details so the car is timed to you.',
+    ],
+    pickupPoints: [
+      { name: 'Kumbakonam railway station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Kumbakonam bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Hotels and lodges near the temples', note: 'Door pickup from stays around the Mahamaham tank and temple areas.' },
+      { name: 'Homes across Kumbakonam', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Navagraha temple circuits are easier with a morning start, as temples close in the afternoon.',
+      'Festival days, especially around Mahamaham and temple car festivals, make town roads very slow; start early.',
+      'For Chennai flights, Trichy airport is closer than Chennai; tell us your flight time and we will plan the start.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Kumbakonam to Chennai?', answer: 'Yes. Kumbakonam to Chennai, including the airport and railway stations, is a regular booking. Tell us your flight or train time and we will suggest a pickup time with buffer.' },
+      { question: 'Do you do Navagraha temple trips from Kumbakonam?', answer: 'Yes, temple circuit trips around Kumbakonam are common bookings. Share the temples you want to cover and your start time, and we will confirm the plan and fare before the trip.' },
+      { question: 'Do you pick up from Kumbakonam station?', answer: 'Yes, we pick up from the station, bus stand and door-to-door from homes and hotels. Share your arrival details when you book.' },
+    ],
+  },
+  rameswaram: {
+    intro: [
+      'Rameswaram, on Pamban island, is one of India\'s most visited pilgrimage towns, known for the Ramanathaswamy temple and the Pamban bridge. A one way drop taxi from Rameswaram is most often booked to Madurai for flights and trains, and to Chennai and Trichy for longer family trips. You pay only for the direction you travel.',
+      'Pickups are door-to-door from hotels, lodges and homes across Rameswaram. Many pilgrims arrive by train or bus and continue by cab after darshan; share your plan and the car will be timed to you, including early-morning starts after temple visits.',
+    ],
+    pickupPoints: [
+      { name: 'Rameswaram railway station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Hotels and lodges near the temple', note: 'Door pickup from stays around the temple and town centre.' },
+      { name: 'Rameswaram bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Dhanushkodi side and homes in town', note: 'Pickup from homes and stays across the island; share the exact address and landmark.' },
+    ],
+    tips: [
+      'Madurai airport is the closest airport; start with buffer for the Pamban bridge stretch and highway run.',
+      'Weekends and festival days bring heavy pilgrim traffic on the island; early starts are strongly recommended.',
+      'For Chennai, it is a long drive; a night departure or very early start makes the trip easier.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Rameswaram to Madurai airport?', answer: 'Yes. Rameswaram to Madurai, including the airport and Junction station, is one of our most regular bookings from the island. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Rameswaram?', answer: 'Rameswaram to Madurai is booked most often, along with longer trips to Trichy and Chennai. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from hotels near the Rameswaram temple?', answer: 'Yes, pickup is door-to-door from hotels, lodges and homes across Rameswaram. Share the exact property name and address when you book.' },
+    ],
+  },
+  thiruvannamalai: {
+    intro: [
+      'Thiruvannamalai, at the foot of Arunachala hill, draws pilgrims through the year for the Annamalaiyar temple and Girivalam. A one way drop taxi from Thiruvannamalai is most often booked to Chennai, to Bangalore, and to Vellore and Pondicherry side. You pay only for the outward leg, which suits visitors returning by bus or train.',
+      'Pickups are door-to-door from hotels, lodges, ashrams and homes across the town. Full-moon Girivalam days bring very large crowds, so pickup points and timings are planned around the crowd movement on those days.',
+    ],
+    pickupPoints: [
+      { name: 'Hotels, lodges and ashrams in town', note: 'Door pickup from your stay; share the exact name and street, especially near the temple and Girivalam path.' },
+      { name: 'Thiruvannamalai bus stand', note: 'Useful if you are arriving by bus and continuing by cab; on Girivalam days we confirm a reachable meeting point.' },
+      { name: 'Thiruvannamalai railway station', note: 'Share your train details and we will time the pickup to your arrival.' },
+      { name: 'Homes across Thiruvannamalai', note: 'Door pickup anywhere in town; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'On full-moon Girivalam days, town roads close or crawl; book early and expect a meeting point outside the crowd zone.',
+      'Chennai and Bangalore are the common drops; morning starts beat highway and city-entry traffic at the other end.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Thiruvannamalai to Chennai airport?', answer: 'Yes. Thiruvannamalai to Chennai, including the airport and railway stations, is a regular booking. Share your flight or train time and we will suggest a pickup time with buffer.' },
+      { question: 'Do you pick up on Girivalam full-moon days?', answer: 'Yes, but pickup points may shift outside the crowd zone on those days. Book in advance and keep your phone reachable so the driver can coordinate the exact meeting point.' },
+      { question: 'Which are the most booked one way routes from Thiruvannamalai?', answer: 'Thiruvannamalai to Chennai and Thiruvannamalai to Bangalore are booked most often. The fare for every car type is shown before you book.' },
+    ],
+  },
+  tirunelveli: {
+    intro: [
+      'Tirunelveli is the main city of the far south, on the banks of the Thamirabarani. A one way drop taxi from Tirunelveli is most often booked to Madurai for flights, to Chennai for longer trips, and to Kanniyakumari, Tenkasi and Courtallam side for family and temple visits. You pay only for the direction you travel.',
+      'Pickups are door-to-door from homes, hotels and hospitals across Tirunelveli and Palayamkottai. The city is also an arrival point for travellers heading to their home towns across the southern districts.',
+    ],
+    pickupPoints: [
+      { name: 'Tirunelveli Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'New bus stand (Vaeinthankulam) and old bus stand', note: 'Useful if you are arriving by bus and continuing by cab to your home town.' },
+      { name: 'Hospitals and hotels in the city', note: 'Door pickup from hospitals and hotels in Tirunelveli and Palayamkottai.' },
+      { name: 'Homes across Tirunelveli', note: 'Door pickup anywhere in the city; share the exact address and a nearby landmark.' },
+    ],
+    tips: [
+      'Madurai airport is the closest airport; start with buffer for flight timings.',
+      'Courtallam season and festival days make the Tenkasi side roads busy; morning starts are easier.',
+      'Chennai is a long highway drive from Tirunelveli; a night departure or very early start is common.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Tirunelveli to Madurai airport?', answer: 'Yes. Tirunelveli to Madurai, including the airport and Junction station, is a regular booking. Share your flight or train time and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Tirunelveli?', answer: 'Tirunelveli to Madurai and Tirunelveli to Chennai are booked most often, along with Kanniyakumari and Tenkasi side trips. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from Tirunelveli Junction station?', answer: 'Yes, we pick up from the Junction, bus stands and door-to-door from homes and hotels. Share your arrival details when you book.' },
+    ],
+  },
+  kanniyakumari: {
+    intro: [
+      'Kanniyakumari, at the southern tip of India where three seas meet, is a sunrise, sunset and pilgrimage destination. A one way drop taxi from Kanniyakumari is most often booked to Trivandrum for flights, to Madurai, and to Tirunelveli and Nagercoil side. You pay only for the outward leg, which suits visitors continuing their trip from another city.',
+      'Pickups are door-to-door from hotels, lodges and homes across Kanniyakumari. Many visitors watch the sunrise and then leave the same morning; share your plan and the car will be ready at your stay.',
+    ],
+    pickupPoints: [
+      { name: 'Hotels and lodges near the seashore', note: 'Door pickup from stays near the sunrise point, ferry jetty and town centre.' },
+      { name: 'Kanniyakumari railway station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Kanniyakumari bus stand', note: 'Useful if you are arriving by bus and continuing by cab.' },
+      { name: 'Homes across Kanniyakumari and Nagercoil side', note: 'Door pickup in town and nearby areas; share the exact address and landmark.' },
+    ],
+    tips: [
+      'Trivandrum airport is the closest airport; start with buffer as the coastal highway can be slow through towns.',
+      'Sunrise and sunset hours bring crowds near the seashore; keep your phone reachable for pickup coordination.',
+      'Trips into Kerala need a state permit; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Kanniyakumari to Trivandrum airport?', answer: 'Yes. Kanniyakumari to Trivandrum, including the airport and railway station, is a regular booking. Share your flight or train time and we will plan the start with buffer.' },
+      { question: 'Which are the most booked one way routes from Kanniyakumari?', answer: 'Kanniyakumari to Trivandrum and Kanniyakumari to Madurai side are booked most often. The fare for every car type is shown before you book.' },
+      { question: 'Do you pick up from hotels near the Kanniyakumari seashore?', answer: 'Yes, pickup is door-to-door from hotels, lodges and homes across Kanniyakumari. Share the exact property name and address when you book.' },
+    ],
+  },
 };
