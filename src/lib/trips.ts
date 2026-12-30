@@ -209,10 +209,14 @@ export async function routePage(slug: string): Promise<RouteResponse> {
   if (stored) return routeResponse(stored);
   const pair = await citiesOfRouteSlug(slug);
   if (!pair) throw new ApiError(404, 'Route not found');
-  const [{ gstRate }, vehicles, leg] = await Promise.all([cheapestVehicleAndGst(), activeVehicles(), estimateLeg(pair[0], pair[1])]);
+  // Estimated pages are ISR-cached; a no-store Google Routes fetch here makes Next throw
+  // "Page changed from static to dynamic at runtime" (500 in production). Price these noindex
+  // pages from the rough distance only; the booking flow still uses Google for the final fare.
+  const [{ gstRate }, vehicles] = await Promise.all([cheapestVehicleAndGst(), activeVehicles()]);
+  const leg = roughDistance(pair[0], pair[1]);
   return {
     slug, from: pair[0].name, to: pair[1].name, distanceKm: leg.km, durationMinutes: leg.minutes, highway: null, tollPlazas: 0,
-    summary: null, indexable: false, quotes: vehicles.map((v) => quote(leg.km, v, gstRate)), estimated: leg.mode === 'ESTIMATE',
+    summary: null, indexable: false, quotes: vehicles.map((v) => quote(leg.km, v, gstRate)), estimated: true,
   };
 }
 

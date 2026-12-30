@@ -111,20 +111,33 @@ export async function createBooking(req: BookingRequest, ip?: string): Promise<B
   // Save the booking when the database is reachable. This must never lose the lead: if Neon is
   // quota-suspended or otherwise down, log it and still send the office/customer notifications
   // below and return the reference, so the customer can be confirmed by phone/WhatsApp.
+  const insertBooking = (routeId: number | null) => query(
+    `INSERT INTO bookings (reference, trip_type, route_id, from_label, to_label, from_place_id, to_place_id,
+       distance_km, vehicle_type_id, customer_name, mobile, email, pickup_date, pickup_time, return_date,
+       package_hours, package_km, passengers, luggage, pickup_address, notes, total_amount)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)`,
+    [ref, type, routeId, trip.fromLabel, trip.toLabel, trip.fromPlaceId, trip.toPlaceId,
+      trip.distanceKm, vehicle!.id, common.customerName, common.mobile, common.email, common.pickupDate,
+      common.pickupTime, type === 'ROUND_TRIP' ? (req.returnDate ?? null) : null,
+      type === 'PACKAGE' ? (req.packageHours ?? null) : null, packageKm, common.passengers, common.luggage,
+      common.pickupAddress, common.notes, total],
+  );
   try {
-    await query(
-      `INSERT INTO bookings (reference, trip_type, route_id, from_label, to_label, from_place_id, to_place_id,
-         distance_km, vehicle_type_id, customer_name, mobile, email, pickup_date, pickup_time, return_date,
-         package_hours, package_km, passengers, luggage, pickup_address, notes, total_amount)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)`,
-      [ref, type, trip.routeId, trip.fromLabel, trip.toLabel, trip.fromPlaceId, trip.toPlaceId,
-        trip.distanceKm, vehicle!.id, common.customerName, common.mobile, common.email, common.pickupDate,
-        common.pickupTime, type === 'ROUND_TRIP' ? (req.returnDate ?? null) : null,
-        type === 'PACKAGE' ? (req.packageHours ?? null) : null, packageKm, common.passengers, common.luggage,
-        common.pickupAddress, common.notes, total],
-    );
+    await insertBooking(trip.routeId);
   } catch (e) {
-    console.error(`Booking ${ref} could not be saved to the database; notifications still sent`, e);
+    // Bundled-only routes (added in code, not yet in the database) have ids with no routes row,
+    // so the route_id foreign key rejects the insert. Retry without route_id: labels and
+    // distance still identify the trip, and the booking must appear in admin.
+    const code = (e as { code?: string })?.code;
+    if (trip.routeId !== null && code === '23503') {
+      try {
+        await insertBooking(null);
+      } catch (e2) {
+        console.error(`Booking ${ref} could not be saved to the database; notifications still sent`, e2);
+      }
+    } else {
+      console.error(`Booking ${ref} could not be saved to the database; notifications still sent`, e);
+    }
   }
   // email and WhatsApp the office and the customer after the response has gone out, so the customer never waits for it
   after(() => sendBookingNotifications({
