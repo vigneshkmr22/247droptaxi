@@ -9,8 +9,8 @@ import { inr, num } from '@/lib/format';
 export const revalidate = 21600;
 
 export const metadata = pageMeta({
-  title: 'One Way Taxi in Tamil Nadu - Drop Taxi Fares & Booking | 247 Drop Taxi',
-  description: 'Book a one way taxi in Tamil Nadu and pay only for the direction you travel. Drop taxi fares per km, popular routes with prices, airport and station pickup, 24x7 booking.',
+  title: 'One Way Taxi in Tamil Nadu - Fares from ₹15/km & Booking | 247 Drop Taxi',
+  description: 'One way taxi in Tamil Nadu: pay only for the direction you travel. Sedan fares from ₹15/km, e.g. Chennai to Pondicherry ₹2,875. Rated 5.0 from 91 Google reviews. 24x7 booking.',
   path: '/one-way-taxi-tamil-nadu',
 });
 
@@ -43,6 +43,14 @@ const FAQS = [
   {
     question: 'Do I have to pay in advance to book?',
     answer: 'There is no advance payment to check a fare. You see the total for every car type before you book, and we confirm the trip with you on your mobile number.',
+  },
+  {
+    question: 'How do I book a drop taxi near me in Tamil Nadu?',
+    answer: 'Enter your pickup and drop city on the home page to see the one way fare for every car type, then book with your name and mobile number. Pickup is from your home, hotel, hospital, office, airport or railway station in 86 cities and towns across Tamil Nadu, Pondicherry and Bangalore, and booking is open 24x7.',
+  },
+  {
+    question: 'What is the drop taxi fare per km in Tamil Nadu?',
+    answer: 'Sedan cars are ₹15/km plus ₹400 driver batta, SUV ₹20/km plus ₹500, MUV ₹21/km plus ₹500 and Innova Crysta ₹25/km plus ₹500, with a minimum of 130 km billed on one way trips. For example, Chennai to Pondicherry (165 km) is ₹2,875 by Sedan. Tolls and state permit fees are extra.',
   },
   {
     question: 'What if I need the car for the return trip as well?',

@@ -10,8 +10,8 @@ import { GOOGLE_RATING } from '@/lib/reviews';
 export const revalidate = 21600;
 
 export const metadata = pageMeta({
-  title: 'Drop Taxi & Outstation Cabs - One Way Taxi in Tamil Nadu, Bangalore & Pondicherry | 247 Drop Taxi',
-  description: 'Book a one way drop taxi or outstation cab across Tamil Nadu, Bangalore and Pondicherry. Pay only for one way, with the fare for every car type shown before you book. 50+ cars, 24x7.',
+  title: 'Drop Taxi in Tamil Nadu | One Way Cab Fares & Booking - 247 Drop Taxi',
+  description: 'Book a drop taxi in Tamil Nadu, Bangalore and Pondicherry. One way cab fares from ₹15/km, shown for every car type before you book. Rated 5.0 from 91 Google reviews. 24x7 booking.',
   path: '/',
 });
 
