@@ -14,6 +14,25 @@ const nextConfig = {
     // Admin-uploaded photos live on Vercel Blob; bundled photos are local /media files.
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
+  // Old service-page URLs from the previous site version still get Google impressions
+  // (Search Console, Dec 2026) but 404 today. Permanent redirects send that traffic and
+  // ranking signal to the closest current page instead of a dead end.
+  async redirects() {
+    const to = (source, destination) => ({ source, destination, permanent: true });
+    return [
+      to('/cab-booking', '/one-way-taxi-tamil-nadu'),
+      to('/cab-booking-tamil-nadu', '/one-way-taxi-tamil-nadu'),
+      to('/one-way-cab-booking', '/one-way-taxi-tamil-nadu'),
+      to('/taxi-booking-tamil-nadu', '/one-way-taxi-tamil-nadu'),
+      to('/taxi-service-tamil-nadu', '/one-way-taxi-tamil-nadu'),
+      to('/drop-taxi-tamil-nadu', '/one-way-taxi-tamil-nadu'),
+      to('/outstation-taxi-tamil-nadu', '/services/drop-taxi'),
+      to('/airport-taxi-tamil-nadu', '/services/drop-taxi'),
+      to('/round-trip-taxi-tamil-nadu', '/services/round-trip-taxi'),
+      to('/drop-taxi-chennai', '/city/chennai'),
+      to('/taxi-fare-tamil-nadu', '/tariff-chart'),
+    ];
+  },
   async headers() {
     return [
       {
