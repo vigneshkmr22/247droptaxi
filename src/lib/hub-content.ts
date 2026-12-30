@@ -1,4 +1,4 @@
-// Hand-written extra content for the busiest hub city pages (Chennai, Bangalore, Pondicherry, Cuddalore, Neyveli).
+// Hand-written extra content for the busiest hub city pages (Chennai, Bangalore, Pondicherry, Cuddalore, Neyveli, Coimbatore, Madurai, Salem, Trichy, Vellore, Ooty).
 // Other city pages keep the standard template. Pickup points are the well-known airport,
 // railway station and bus stand locations travellers actually ask for; fares and route links
 // still come from the catalogue, never from this file.
@@ -165,6 +165,138 @@ export const HUB_CONTENT: Record<string, HubContent> = {
         question: 'Do you pick up from homes in the Neyveli township?',
         answer: 'Yes, pickup is door-to-door from homes across the township blocks and Mandarakuppam. Share your block, exact address and a nearby landmark when you book.',
       },
+    ],
+  },
+  coimbatore: {
+    intro: [
+      'Coimbatore is the main gateway to western Tamil Nadu and the Nilgiris. A one way drop taxi from Coimbatore is most often booked to Bangalore for work, to Chennai for flights and family trips, and up the hills to Ooty and Coonoor for weekends. You pay only for the outward leg, so it suits travellers returning by train or flight.',
+      'Pickups are door-to-door from homes, hotels and hospitals across the city, including RS Puram, Peelamedu, Saravanampatti and the IT corridor side. For airport and station pickups, share your flight or train details so the car is timed to your arrival.',
+    ],
+    pickupPoints: [
+      { name: 'Coimbatore International Airport (CJB)', note: 'Share your flight number and landing time; pickup is from the arrivals side.' },
+      { name: 'Coimbatore Junction and Coimbatore North stations', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Gandhipuram and Singanallur bus stands', note: 'Useful if you are connecting from a bus and continuing outstation by cab.' },
+      { name: 'Hospitals, hotels and IT parks', note: 'Door pickup from hospitals and hotels, and from offices in Saravanampatti, Peelamedu and TIDEL Park side.' },
+    ],
+    tips: [
+      'For Ooty, the Mettupalayam ghat road is the usual climb; a morning start avoids the slowest hairpin traffic.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+      'Chennai is a long drive from Coimbatore; an early start or a night departure makes the trip easier.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Coimbatore airport to Ooty or Bangalore?', answer: 'Yes. Airport pickup to Ooty, Bangalore, Chennai and other cities is a regular Coimbatore booking. Share your flight number and landing time and you pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Coimbatore?', answer: 'Coimbatore to Bangalore and Coimbatore to Chennai are booked most often, along with hill trips to Ooty. The fare for every car type is shown on each route page before you book.' },
+      { question: 'Do you pick up from Coimbatore Junction station?', answer: 'Yes, we pick up from Coimbatore Junction, Coimbatore North and other stations in the city. Share your train number and arrival time when you book.' },
+    ],
+  },
+  madurai: {
+    intro: [
+      'Madurai is the main city of southern Tamil Nadu, known for the Meenakshi temple and as a hub for the districts around it. A one way drop taxi from Madurai is most often booked to Chennai for flights and hospital visits, to Bangalore for work, and to Rameswaram, Kodaikanal and Tirunelveli side for family and temple trips.',
+      'Pickups are door-to-door from homes, hotels and hospitals across the city. Madurai is also a common arrival point for travellers heading further south, so airport and station pickups with onward drop to your home town are regular bookings.',
+    ],
+    pickupPoints: [
+      { name: 'Madurai Airport (IXM)', note: 'Share your flight number and landing time; pickup is from the arrivals side.' },
+      { name: 'Madurai Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Mattuthavani and Arapalayam bus stands', note: 'Useful if you are arriving by bus and continuing by cab to your home town.' },
+      { name: 'Hotels and hospitals in the city', note: 'Door pickup from hotels near the temple area and hospitals across Madurai.' },
+    ],
+    tips: [
+      'For Chennai flights, start with buffer: the highway run is long and entering Chennai is the slowest stretch.',
+      'Rameswaram and Kodaikanal trips are easier with a morning start, especially on festival and long-weekend days.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Madurai airport to Rameswaram or Kodaikanal?', answer: 'Yes. Airport pickup with onward drop to Rameswaram, Kodaikanal, Tirunelveli side and other towns is a regular Madurai booking. Share your flight details and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Madurai?', answer: 'Madurai to Chennai and Madurai to Bangalore are booked most often. The fare for every car type is shown on each route page before you book.' },
+      { question: 'Do you pick up from Madurai Junction station?', answer: 'Yes, we pick up from Madurai Junction and the city bus stands. Share your train or bus arrival details when you book so the car is timed to you.' },
+    ],
+  },
+  salem: {
+    intro: [
+      'Salem sits on the highway junction between Bangalore, Chennai and the southern districts, which makes it a natural one way taxi city. Drop taxis from Salem are most often booked to Bangalore, to Chennai, and up to Yercaud for weekends. You pay only for the direction you travel.',
+      'Pickups are door-to-door from homes, hotels and hospitals across Salem, including Fairlands, Alagapuram and the Steel Plant side. Salem is also a common pickup point for travellers from Namakkal, Attur and nearby towns heading to Bangalore airport.',
+    ],
+    pickupPoints: [
+      { name: 'Salem Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Salem central bus stand (new bus stand)', note: 'Useful if you are arriving by bus and continuing to Bangalore or Chennai by cab.' },
+      { name: 'Hospitals and hotels in the city', note: 'Door pickup from hospitals and hotels across Salem.' },
+      { name: 'Steel Plant and industrial areas', note: 'Pickup from the Steel Plant township side and industrial estates; share the exact gate or landmark.' },
+    ],
+    tips: [
+      'Bangalore is the most common Salem trip; early starts beat Hosur-side traffic, and a Karnataka permit is needed — permit and tolls are extra.',
+      'Yercaud is a short hill climb from Salem; morning starts are best on weekends when the ghat road is busy.',
+      'For Bangalore airport drops, tell us your flight time and we will suggest a pickup time with buffer.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Salem to Bangalore airport?', answer: 'Yes, Salem to Bangalore, including Kempegowda International Airport, is one of our most regular bookings. Share your flight time and we will plan the pickup with buffer for Hosur-side traffic.' },
+      { question: 'Which are the most booked one way routes from Salem?', answer: 'Salem to Bangalore and Salem to Chennai are booked most often, along with Yercaud weekend drops. The fare for every car type is shown on each route page before you book.' },
+      { question: 'Do you pick up from Salem Junction and the bus stand?', answer: 'Yes, we pick up from Salem Junction, the central bus stand and door-to-door from homes and hotels. Share your arrival details when you book.' },
+    ],
+  },
+  trichy: {
+    intro: [
+      'Trichy (Tiruchirappalli) is the centre point of Tamil Nadu, with road and rail links in every direction. A one way drop taxi from Trichy is most often booked to Chennai, to Bangalore, and to Thanjavur, Kumbakonam and the delta towns for temple and family trips. You pay only for the outward leg.',
+      'Pickups are door-to-door from homes, hotels and hospitals across the city, including Srirangam and the BHEL township side. Trichy airport arrivals heading to Thanjavur, Kumbakonam or their home towns are regular bookings.',
+    ],
+    pickupPoints: [
+      { name: 'Trichy International Airport (TRZ)', note: 'Share your flight number and landing time; pickup is from the arrivals side.' },
+      { name: 'Trichy Junction station', note: 'Tell us your train number and coach; we confirm the exact pickup point on call.' },
+      { name: 'Central and Chatram bus stands', note: 'Useful if you are connecting from a bus and continuing outstation by cab.' },
+      { name: 'Srirangam, hotels and hospitals', note: 'Door pickup from Srirangam, hotels and hospitals across Trichy.' },
+    ],
+    tips: [
+      'For Chennai, the highway via Villupuram is the usual run; start with buffer if you have a flight or train to catch.',
+      'Thanjavur and Kumbakonam are short drops from Trichy; morning starts suit temple visit timings.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Trichy airport to Thanjavur or Kumbakonam?', answer: 'Yes. Airport pickup with onward drop to Thanjavur, Kumbakonam and other delta towns is a regular Trichy booking. Share your flight details and pay only for the one way trip.' },
+      { question: 'Which are the most booked one way routes from Trichy?', answer: 'Trichy to Chennai and Trichy to Bangalore are booked most often. The fare for every car type is shown on each route page before you book.' },
+      { question: 'Do you pick up from Trichy Junction station?', answer: 'Yes, we pick up from Trichy Junction, the bus stands and door-to-door from homes and hotels. Share your arrival details when you book.' },
+    ],
+  },
+  vellore: {
+    intro: [
+      'Vellore is best known for CMC hospital, and most one way taxi bookings from Vellore are hospital-related: patients and families travelling to Chennai or Bangalore after treatment, or arriving for appointments. You pay only for the one way trip, which suits hospital travel where the return date is uncertain.',
+      'Pickups are door-to-door from homes, hotels and lodges around CMC and across Vellore, as well as from Katpadi station for train arrivals. Tell us if the passenger needs extra time or help getting into the car, and we will plan the pickup accordingly.',
+    ],
+    pickupPoints: [
+      { name: 'CMC Vellore and nearby lodges/hotels', note: 'Door pickup from the hospital area and the lodges around it; share the exact lodge name and street.' },
+      { name: 'Katpadi Junction station', note: 'The main railhead for Vellore; share your train number and arrival time.' },
+      { name: 'Vellore bus stands', note: 'Pickup from the new and old bus stands for travellers connecting by cab.' },
+      { name: 'Homes and hotels across Vellore', note: 'Door pickup anywhere in the city, including Gandhi Nagar and Sathuvachari side.' },
+    ],
+    tips: [
+      'Chennai is the most common Vellore trip; for airport drops, start with buffer for traffic entering Chennai.',
+      'For CMC discharge-day travel, book once the discharge time is confirmed and keep the driver updated on WhatsApp.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from CMC Vellore to Chennai airport?', answer: 'Yes. Hospital-area pickup to Chennai, including Chennai airport and the railway stations, is one of our most regular Vellore bookings. Share your flight time and we will suggest a pickup time with buffer.' },
+      { question: 'Which are the most booked one way routes from Vellore?', answer: 'Vellore to Chennai and Vellore to Bangalore are booked most often. The fare for every car type is shown on each route page before you book.' },
+      { question: 'Do you pick up from Katpadi station?', answer: 'Yes, Katpadi Junction is the main station for Vellore and we pick up from there regularly. Share your train number and arrival time when you book.' },
+    ],
+  },
+  ooty: {
+    intro: [
+      'Ooty (Udhagamandalam) is the Nilgiris hill station most travellers reach by road. A one way drop taxi from Ooty is most often booked down to Coimbatore for flights and trains, to Bangalore, and to Chennai for longer family trips. You pay only for the outward leg, which suits visitors returning by another route.',
+      'Pickups are door-to-door from hotels, resorts, cottages and homes across Ooty and nearby Coonoor side. Hill roads are slower than highway driving, so we plan pickup times around your flight or train with proper buffer.',
+    ],
+    pickupPoints: [
+      { name: 'Hotels, resorts and cottages in Ooty', note: 'Door pickup from your stay; share the exact property name and location pin if possible.' },
+      { name: 'Ooty bus stand and railway station', note: 'Pickup near the bus stand and the Nilgiri Mountain Railway station side.' },
+      { name: 'Coonoor side', note: 'Pickup from Coonoor and nearby areas on the way down the hills; give the exact location when you book.' },
+      { name: 'Homes across Ooty town', note: 'Door pickup from homes in Ooty; share a nearby landmark as hill addresses can be hard to find.' },
+    ],
+    tips: [
+      'The descent to Coimbatore via Mettupalayam takes longer than the distance suggests; start early for flights and trains.',
+      'Weekend and season traffic on the ghat road is heavy; morning departures are strongly recommended.',
+      'Bangalore trips cross into Karnataka, so a state permit is needed; permit and toll charges are extra, paid as per actuals.',
+    ],
+    faqs: [
+      { question: 'Can I book a one way taxi from Ooty to Coimbatore airport?', answer: 'Yes. Ooty to Coimbatore, including the airport and railway station, is a regular booking. Share your flight or train time and we will suggest a pickup time with buffer for the ghat road.' },
+      { question: 'Which are the most booked one way routes from Ooty?', answer: 'Ooty to Bangalore and Ooty to Chennai are booked most often, along with drops to Coimbatore. The fare for every car type is shown on each route page before you book.' },
+      { question: 'Do you pick up from hotels and resorts in Ooty?', answer: 'Yes, pickup is door-to-door from hotels, resorts, cottages and homes in Ooty and Coonoor side. Share the property name and a location pin when you book.' },
     ],
   },
 };
