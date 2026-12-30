@@ -104,8 +104,17 @@ const ROUTE_SELECT = `SELECT r.id, r.slug, r.distance_km::float8 AS distance_km,
 // instead of a database query per route page, quote or sitemap request.
 const loadRouteRows = shared('route-rows', () => query<RouteRow>(`${ROUTE_SELECT} ORDER BY r.slug`));
 
-export const routeRows = (): Promise<RouteRow[]> =>
-  cached('routes', () => loadRouteRows(), { fallback: fallbackRouteRows });
+// Bundled routes (data/routes.json) that are not in the database yet are merged in, so new
+// routes added in code go live on deploy without a database insert. Database rows win on slug
+// conflicts, so admin edits to existing routes still take precedence.
+const mergeBundledRoutes = (dbRows: RouteRow[]): RouteRow[] => {
+  const slugs = new Set(dbRows.map((r) => r.slug));
+  const extra = fallbackRouteRows().filter((r) => !slugs.has(r.slug));
+  return extra.length ? [...dbRows, ...extra].sort((a, b) => a.slug.localeCompare(b.slug)) : dbRows;
+};
+
+export const routeRows = async (): Promise<RouteRow[]> =>
+  mergeBundledRoutes(await cached('routes', () => loadRouteRows(), { fallback: fallbackRouteRows }));
 
 export async function routeBySlug(slug: string): Promise<RouteRow | null> {
   return (await routeRows()).find((r) => r.slug === slug) ?? null;
